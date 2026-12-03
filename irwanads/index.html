@@ -35,7 +35,7 @@ main{flex:1;min-width:0;padding:32px 40px;display:flex;flex-direction:column;gap
 .fb label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--mu)}.fb .ck{flex-direction:row;align-items:center;gap:8px;font-size:13px;color:var(--ink);padding-bottom:10px}.sp{flex:1}
 input,select{font:inherit;color:var(--ink);padding:10px 12px;border:1px solid #D5D8E4;border-radius:10px;background:#fff}
 .bt{font:inherit;font-weight:700;padding:11px 20px;border-radius:10px;border:0;background:var(--b);color:#fff;cursor:pointer;display:inline-block}.bt.g{background:#fff;color:var(--ink);border:1px solid #D5D8E4;font-weight:400}.bt.r{background:#fff;color:#9B1030;border:1px solid #F0B3BD;font-weight:400}
-.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}
+.bt.sm{padding:6px 12px;font-size:12px}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}
 th{text-align:right;font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;padding:12px 14px;border-bottom:1px solid var(--ln);cursor:pointer;white-space:nowrap}
 td{text-align:right;padding:13px 14px;border-bottom:1px solid #F0F1F6;white-space:nowrap}
 th:first-child,td:first-child{text-align:left}th:nth-child(2),td:nth-child(2){text-align:center}
@@ -75,7 +75,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nf=new Intl.NumberFormat('id-ID',{maximumFractionDigits:0});
 const rp=v=>'Rp'+nf.format(Math.round(v)),pc=(v,d=2)=>(v*100).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
 const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-const dl=k=>+k.slice(8)+' '+MON[+k.slice(5,7)-1],dly=k=>dl(k)+' '+k.slice(0,4);
+const lb=k=>S.g==='week'?'Mgg '+dl(k):dl(k),dl=k=>+k.slice(8)+' '+MON[+k.slice(5,7)-1],dly=k=>dl(k)+' '+k.slice(0,4);
 const add=(k,n)=>new Date(Date.parse(k+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
 const diff=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 const cp=(v,a)=>v>=1e6?(v/1e6).toLocaleString('id-ID',{maximumFractionDigits:1})+' jt':v>=1e3?Math.round(v/1e3)+' rb':String(Math.round(v));
@@ -84,13 +84,13 @@ const fN=(v,a)=>a?cp(v):nf.format(v),fR=(v,a)=>a?cp(v):rp(v),fP=(v,a)=>pc(v,a?0:
 /* ---------- penyimpanan (IndexedDB, di browser kamu) ---------- */
 const idb=(m,k,v)=>new Promise((ok,no)=>{const r=indexedDB.open('irwanads',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onerror=()=>no(r.error);r.onsuccess=()=>{const t=r.result.transaction('kv',m),s=t.objectStore('kv'),q=m==='readonly'?s.get(k):s.put(v,k);t.oncomplete=()=>ok(q.result);t.onerror=()=>no(t.error)}});
 
-let rows=[],S={v:'dashboard',from:'',to:'',camp:'All',cmp:true,t:+localStorage.getItem('ia.t')||25000,mode:'merge',p:null,err:'',sort:{}};
-const kf=r=>[r.d,r.c,r.s,r.a].join('|');
+let rows=[],S={v:'dashboard',from:'',to:'',camp:'All',cmp:true,t:+localStorage.getItem('ia.t')||25000,mode:'merge',p:null,err:'',sort:{},g:'day'};
+const kf=r=>[r.d,r.e||r.d,r.c,r.s,r.a].join('|'),hasA=()=>rows.some(r=>r.a),hasS=()=>rows.some(r=>r.s);
 
 /* ---------- import: kolom, angka, tanggal ---------- */
 const COLS={d:['day','hari','date','tanggal'],c:['campaign name','nama kampanye'],s:['ad set name','nama set iklan'],a:['ad name','nama iklan'],sp:['amount spent','jumlah yang dibelanjakan','jumlah dibelanjakan'],im:['impressions','tayangan'],re:['reach','jangkauan'],lc:['link clicks','klik tautan'],p3:['3-second video plays','pemutaran video 3 detik'],tp:['thruplays','thruplay'],rs:['messaging conversations started','percakapan perpesanan dimulai','percakapan pesan dimulai','results','hasil']};
 const LBL={d:'Day',c:'Campaign name',s:'Ad set name',a:'Ad name',sp:'Amount spent',im:'Impressions',re:'Reach',lc:'Link clicks',p3:'3-second video plays',tp:'ThruPlays',rs:'Messaging conversations started'};
-const REQ=['d','c','a','sp','im','lc','rs'];
+const REQ=['c','sp','im','lc','rs'];
 function fc(h,al){const bad=/cost|cpc|cpm|ctr|rate|biaya|unique|unik|rank|per /,x=h.map(s=>s.toLowerCase().trim());for(const a of al){const i=x.indexOf(a);if(i>-1)return i}for(const a of al){const i=x.findIndex(s=>s.includes(a)&&!bad.test(s));if(i>-1)return i}return -1}
 function num(v){if(typeof v==='number')return v;let s=String(v==null?'':v).replace(/[^\d.,-]/g,'');if(!s||s==='-')return 0;const c=s.lastIndexOf(','),d=s.lastIndexOf('.');
  if(c>-1&&d>-1)s=c>d?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');else if(c>-1)s=/,\d{1,2}$/.test(s)?s.replace(',','.'):s.replace(/,/g,'');else if(d>-1&&/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');const n=parseFloat(s);return isNaN(n)?0:n}
@@ -101,39 +101,44 @@ function parseCSV(t){t=t.replace(/^\uFEFF/,'');const f=t.split(/\r?\n/,1)[0],dm=
  for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===dm){r.push(c);c=''}else if(ch==='\n'){r.push(c);o.push(r);r=[];c=''}else if(ch!=='\r')c+=ch}
  if(c!==''||r.length){r.push(c);o.push(r)}return o}
 async function readTable(f){if(/\.xlsx?$/i.test(f.name)){if(!window.XLSX)throw new Error('Library XLSX belum termuat (cek koneksi internet) atau gunakan file CSV.');const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''})}return parseCSV(await f.text())}
-function analyze(t,name){const h=t[0]?t[0].map(String):[],ix={};for(const k in COLS)ix[k]=fc(h,COLS[k]);const ms=REQ.filter(k=>ix[k]<0);
- if(ms.length)return{err:'Kolom wajib tidak ditemukan: '+ms.map(k=>LBL[k]).join(', ')+'. Header yang terbaca: '+h.join(' | ')};
+const cf=(r,p)=>r.d<=p.to&&r.e>=p.from&&(r.e>r.d||p.hr)&&!p.m.has(kf(r));
+function analyze(t,name){const h=t[0]?t[0].map(String):[],ix={};for(const k in COLS)ix[k]=fc(h,COLS[k]);
+ ix.ds=fc(h,['reporting starts','awal pelaporan','mulai pelaporan']);ix.de=fc(h,['reporting ends','akhir pelaporan','selesai pelaporan']);
+ const ms=REQ.filter(k=>ix[k]<0).map(k=>LBL[k]);if(ix.d<0&&ix.ds<0)ms.unshift('Day atau Reporting starts');
+ if(ms.length)return{err:'Kolom wajib tidak ditemukan: '+ms.join(', ')+'. Header yang terbaca: '+h.join(' | ')};
  const m=new Map();let skip=0,dup=0;
- for(const r of t.slice(1)){if(r.every(x=>x===''))continue;const g=k=>ix[k]>-1?r[ix[k]]:'',d=dateKey(g('d'));if(!d){skip++;continue}
-  const o={d,c:String(g('c')),s:String(g('s')),a:String(g('a')),sp:num(g('sp')),im:num(g('im')),re:num(g('re')),lc:num(g('lc')),p3:num(g('p3')),tp:num(g('tp')),rs:num(g('rs'))},k=kf(o);if(m.has(k))dup++;else m.set(k,o)}
- if(dup)return{err:'DIBATALKAN: '+dup+' baris punya Tanggal + Campaign + Ad Set + Ad yang sama. Biasanya karena export memakai breakdown tambahan (umur, gender, placement). Export ulang hanya dengan breakdown Day. Tidak ada data yang diubah.'};
- if(!m.size)return{err:'Tidak ada baris valid. Pastikan ada kolom tanggal (Day/Hari).'};
+ for(const r of t.slice(1)){if(r.every(x=>x===''))continue;const g=k=>ix[k]>-1?r[ix[k]]:'',d=dateKey(ix.d>-1?g('d'):g('ds'));if(!d){skip++;continue}
+  const e=ix.d>-1?d:(ix.de>-1&&dateKey(g('de')))||d,
+  o={d,e,c:String(g('c')),s:String(g('s')),a:String(g('a')),sp:num(g('sp')),im:num(g('im')),re:num(g('re')),lc:num(g('lc')),p3:num(g('p3')),tp:num(g('tp')),rs:num(g('rs'))},k=kf(o);if(m.has(k))dup++;else m.set(k,o)}
+ if(dup)return{err:'DIBATALKAN: '+dup+' baris punya kunci yang sama (Tanggal + Campaign + Ad Set + Ad). Biasanya karena export memakai breakdown tambahan (umur, gender, placement). Export ulang tanpa breakdown selain Day. Tidak ada data yang diubah.'};
+ if(!m.size)return{err:'Tidak ada baris valid. Pastikan ada kolom tanggal (Day atau Reporting starts).'};
+ const vs=[...m.values()],p={name,m,skip,ix,hr:vs.some(o=>o.e>o.d),from:vs.reduce((a,o)=>o.d<a?o.d:a,'9999'),to:vs.reduce((a,o)=>o.e>a?o.e:a,'0000')};
  const old=new Map(rows.map(r=>[kf(r),r]));let n=0,u=0,s=0;m.forEach((o,k)=>{const x=old.get(k);if(!x)n++;else if(['sp','im','re','lc','p3','tp','rs'].some(f=>x[f]!==o[f]))u++;else s++});
- const ds=[...m.values()].map(o=>o.d).sort();return{name,m,skip,n,u,s,ix,from:ds[0],to:ds[ds.length-1]}}
+ p.n=n;p.u=u;p.s=s;p.ov=rows.filter(r=>cf(r,p)).length;return p}
 async function handleFile(f){if(!f)return;S.err='';S.p=null;try{const a=analyze(await readTable(f),f.name);if(a.err)S.err=a.err;else S.p=a}catch(e){S.err='Gagal membaca file: '+e.message}render()}
 async function proc(){const p=S.p;if(!p)return;if(S.mode==='replace'&&!confirm('GANTI TOTAL: semua data lama akan dihapus dan diganti isi file ini. Lanjut?'))return;
- const m=new Map();if(S.mode==='merge')rows.forEach(r=>m.set(kf(r),r));p.m.forEach((o,k)=>m.set(k,o));
+ const m=new Map();if(S.mode==='merge')rows.forEach(r=>{if(!cf(r,p))m.set(kf(r),r)});p.m.forEach((o,k)=>m.set(k,o));
  const nr=[...m.values()].sort((a,b)=>a.d.localeCompare(b.d)||a.c.localeCompare(b.c)||a.s.localeCompare(b.s)||a.a.localeCompare(b.a));
  try{await idb('readwrite','rows',nr);const c=await idb('readonly','rows');if(!c||c.length!==nr.length)throw new Error('verifikasi jumlah baris gagal')}catch(e){S.err='Gagal menyimpan di browser: '+e.message;render();return}
  rows=nr;S.p=null;S.err='';defaults();location.hash='#dashboard';render()}
-function defaults(){const d=rows.map(r=>r.d).sort();S.camp='All';S.to=d[d.length-1]||'';const f=S.to?add(S.to,-29):'';S.from=d.length&&f<d[0]?d[0]:f}
+function defaults(){const d=rows.map(r=>r.d).sort(),e=rows.map(r=>r.e||r.d).sort();S.camp='All';S.to=e[e.length-1]||'';const f=S.to?add(S.to,-29):'';S.from=d.length&&(f<d[0]||rows.some(r=>r.e>r.d))?d[0]:f}
 
 /* ---------- hitung metrik ---------- */
 const ag=a=>{const s={sp:0,im:0,re:0,lc:0,p3:0,tp:0,rs:0};for(const r of a)for(const k in s)s[k]+=r[k];return s},dv=(a,b)=>b?a/b:0;
 const mt=s=>({cpr:dv(s.sp,s.rs),ctr:dv(s.lc,s.im),hook:dv(s.p3,s.im),hold:dv(s.tp,s.p3),cpc:dv(s.sp,s.lc),cpm:dv(s.sp,s.im)*1000,c2c:dv(s.rs,s.lc),fr:dv(s.im,s.re)});
 const st=(s,m)=>{const t=S.t;return s.sp<t*3?'Belum cukup data':s.rs===0||m.cpr>t*2?'Matikan':m.cpr<=t&&s.rs>=3?'Scale':m.cpr<=t*1.3?'Pertahankan':'Perbaiki'};
 const SC={'Scale':'ok','Pertahankan':'kp','Perbaiki':'fx','Matikan':'off','Belum cukup data':'nd'};
-const sel=(f,t)=>rows.filter(r=>r.d>=f&&r.d<=t&&(S.camp==='All'||r.c===S.camp));
-const dlt=(c,p,pts,g)=>{if(!S.cmp||(!p&&!pts))return'';const d=pts?c-p:(c-p)/p;if(!isFinite(d))return'';return`<div class="d ${d*g>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${Math.abs(d*100).toLocaleString('id-ID',{maximumFractionDigits:pts?2:1})}${pts?' poin':'% vs periode lalu'}</div>`};
+const sel=(f,t)=>rows.filter(r=>r.d>=f&&r.e<=t&&(S.camp==='All'||r.c===S.camp));
+let HP=true;const dlt=(c,p,pts,g)=>{if(!S.cmp||!HP||(!p&&!pts))return'';const d=pts?c-p:(c-p)/p;if(!isFinite(d))return'';return`<div class="d ${d*g>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${Math.abs(d*100).toLocaleString('id-ID',{maximumFractionDigits:pts?2:1})}${pts?' poin':'% vs periode lalu'}</div>`};
 const kpi=(l,v,d,c,x)=>`<div class="card k ${x||''} ${c||''}"><div class="kl">${l}</div><div class="kv">${v}</div>${d||''}</div>`;
 
 /* ---------- grafik SVG ---------- */
 function chart(title,L,V,kind,f,line){const W=600,H=170,l=48,b=22,tp=10,r=8,n=L.length,mx=Math.max(...V.filter(v=>v!=null),line||0,1)*1.1,X=i=>l+(i+.5)*(W-l-r)/n,Y=v=>tp+(H-tp-b)*(1-v/mx);let g='',d='';
  for(let i=0;i<=3;i++){const v=mx*i/3;g+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E6E8F0"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end" font-size="10" fill="#5B6078">${f(v,1)}</text>`}
- if(kind==='bar'){const w=Math.max((W-l-r)/n*.7,1);V.forEach((v,i)=>{if(v!=null)d+=`<rect x="${X(i)-w/2}" y="${Y(v)}" width="${w}" height="${Math.max(H-b-Y(v),0)}" rx="2" fill="#0866FF"><title>${dl(L[i])}: ${f(v)}</title></rect>`})}
- else{let p='',pen=0;V.forEach((v,i)=>{if(v==null){pen=0;return}p+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen=1});d=`<path d="${p}" fill="none" stroke="#0866FF" stroke-width="2.5" stroke-linejoin="round"/>`+V.map((v,i)=>v==null?'':`<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="#0866FF"><title>${dl(L[i])}: ${f(v)}</title></circle>`).join('')}
+ if(kind==='bar'){const w=Math.max((W-l-r)/n*.7,1);V.forEach((v,i)=>{if(v!=null)d+=`<rect x="${X(i)-w/2}" y="${Y(v)}" width="${w}" height="${Math.max(H-b-Y(v),0)}" rx="2" fill="#0866FF"><title>${lb(L[i])}: ${f(v)}</title></rect>`})}
+ else{let p='',pen=0;V.forEach((v,i)=>{if(v==null){pen=0;return}p+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen=1});d=`<path d="${p}" fill="none" stroke="#0866FF" stroke-width="2.5" stroke-linejoin="round"/>`+V.map((v,i)=>v==null?'':`<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="#0866FF"><title>${lb(L[i])}: ${f(v)}</title></circle>`).join('')}
  if(line)d+=`<line x1="${l}" x2="${W-r}" y1="${Y(line)}" y2="${Y(line)}" stroke="#9B1030" stroke-dasharray="6 5"/><text x="${W-r}" y="${Y(line)-5}" text-anchor="end" font-size="10" fill="#9B1030">Target ${rp(line)}</text>`;
- const xl=[...new Set([0,n>>1,n-1])].map(i=>`<text x="${X(i)}" y="${H-5}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}" font-size="10" fill="#5B6078">${dl(L[i])}</text>`).join('');
+ const xl=[...new Set([0,n>>1,n-1])].map(i=>`<text x="${X(i)}" y="${H-5}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}" font-size="10" fill="#5B6078">${lb(L[i])}</text>`).join('');
  return`<div class="card"><b>${title}</b><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${title}">${g}${d}${xl}</svg></div>`}
 
 /* ---------- tabel (klik header untuk urutkan) ---------- */
@@ -148,16 +153,16 @@ function tbl(id,title,first,key,a,lim){const g={};a.forEach(r=>(g[r[key]]=g[r[ke
 
 /* ---------- tampilan ---------- */
 const head=(t,c)=>`<div class="mu">IrwanAds / <b style="color:var(--ink)">${c||t}</b></div><div class="hd"><h1>${t}</h1>${rows.length?`<span class="chip nd">${nf.format(rows.length)} baris tersimpan</span>`:''}</div>`;
-const fbar=cmp=>`<div class="card fb"><label>DARI<input type="date" id="f1" value="${S.from}"></label><label>SAMPAI<input type="date" id="f2" value="${S.to}"></label><label>CAMPAIGN<select id="fc">${['All',...new Set(rows.map(r=>r.c))].map(c=>`<option ${c===S.camp?'selected':''}>${esc(c)}</option>`).join('')}</select></label><label>TARGET CPR (Rp)<input type="number" id="ft" min="1000" step="500" value="${S.t}" style="width:130px"></label>${cmp?`<label class="ck"><input type="checkbox" id="fk" ${S.cmp?'checked':''}>Bandingkan periode sebelumnya</label>`:''}<span class="sp"></span><button class="bt g" data-a="reset">Reset</button><button class="bt" data-a="apply">Terapkan</button></div>`;
+const fbar=cmp=>`<div class="card fb"><label>DARI<input type="date" id="f1" value="${S.from}"></label><label>SAMPAI<input type="date" id="f2" value="${S.to}"></label><label>CAMPAIGN<select id="fc">${['All',...new Set(rows.map(r=>r.c))].map(c=>`<option ${c===S.camp?'selected':''}>${esc(c)}</option>`).join('')}</select></label><label>TARGET CPR (Rp)<input type="number" id="ft" min="1000" step="500" value="${S.t}" style="width:130px"></label>${cmp?`<label class="ck"><input type="checkbox" id="fk" ${S.cmp?'checked':''}>Bandingkan periode sebelumnya</label>`:''}<span class="sp"></span><button class="bt g" data-a="reset">Reset</button><button class="bt" data-a="apply">Terapkan</button><div style="flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="kl">Pintasan</span>${[['7','7 hari'],['14','14 hari'],['30','30 hari'],['m0','Bulan ini'],['m1','Bulan lalu']].map(([r,t])=>`<button class="bt g sm" data-a="rg" data-r="${r}">${t}</button>`).join('')}</div></div>`;
 function upload(){const p=S.p,d=rows.map(r=>r.d).sort(),dup=rows.length-new Set(rows.map(kf)).size;
- return head('Upload data Meta Ads','Upload Data')+`<div class="two"><div class="col"><div id="dz" class="dz"><div style="font-size:18px;font-weight:700">Tarik file ke sini</div><div class="mu">CSV atau XLSX dari Ads Manager · level Ad · breakdown Day</div><button class="bt" data-a="pick">Pilih file</button><input type="file" id="fi" accept=".csv,.xlsx,.xls" hidden></div>${S.err?`<div class="card er">${esc(S.err)}</div>`:''}
+ return head('Upload data Meta Ads','Upload Data')+`<div class="two"><div class="col"><div id="dz" class="dz"><div style="font-size:18px;font-weight:700">Tarik file ke sini</div><div class="mu">CSV atau XLSX dari Ads Manager · disarankan level Ad + breakdown Day</div><button class="bt" data-a="pick">Pilih file</button><input type="file" id="fi" accept=".csv,.xlsx,.xls" hidden></div>${S.err?`<div class="card er">${esc(S.err)}</div>`:''}
  ${p?`<div class="card" style="display:flex;flex-direction:column;gap:20px"><div class="hd"><div><b>${esc(p.name)}</b><div class="mu" style="margin-top:4px">${nf.format(p.m.size)} baris · ${dly(p.from)} – ${dly(p.to)}</div></div><span class="chip ok">Siap diproses</span></div>
  <div><div class="kl" style="margin-bottom:10px">Kolom terdeteksi (${Object.keys(COLS).filter(k=>p.ix[k]>-1).length} dari 11)</div><div class="cl">${Object.keys(COLS).map(k=>`<span class="${p.ix[k]>-1?'':'x'}">${LBL[k]}</span>`).join('')}</div></div>
  <div class="g5" style="grid-template-columns:repeat(3,1fr)"><div class="sx"><span class="kl">Baru</span><b>${nf.format(p.n)}</b></div><div class="sx"><span class="kl">Diperbarui</span><b>${nf.format(p.u)}</b></div><div class="sx"><span class="kl">Sama, tidak berubah</span><b>${nf.format(p.s)}</b></div></div>
- ${p.skip?`<div class="mu">${p.skip} baris dilewati (mis. baris total tanpa tanggal).</div>`:''}
+ ${p.skip?`<div class="mu">${p.skip} baris dilewati (mis. baris total tanpa tanggal).</div>`:''}${p.hr?`<div class="mu">Export tanpa breakdown Day: tiap baris = total satu periode (${dly(p.from)} – ${dly(p.to)}), jadi grafik harian tidak tersedia.</div>`:''}${p.ov?`<div class="mu">${p.ov} baris lama yang tumpang tindih dengan periode ini akan diganti agar tidak terhitung dua kali.</div>`:''}
  <div style="display:flex;flex-direction:column;gap:10px"><label><input type="radio" name="mode" value="merge" ${S.mode==='merge'?'checked':''}> <b>Gabung, tanpa duplikat</b><br><span class="mu">Baris yang sama ditimpa, baris baru ditambahkan.</span></label><label><input type="radio" name="mode" value="replace" ${S.mode==='replace'?'checked':''}> <b>Ganti total</b><br><span class="mu">Hapus semua data lama, pakai isi file ini saja.</span></label></div>
  <div style="display:flex;gap:8px"><button class="bt" data-a="proc">Proses &amp; buka dashboard</button><button class="bt g" data-a="cancel">Batal</button></div></div>`:''}</div>
- <div class="sd"><div class="card"><b>Cara export dari Ads Manager</b><ol class="mu" style="padding-left:18px;line-height:1.9;margin:12px 0 0"><li>Buka tab level <b>Ads</b></li><li>Atur rentang tanggal</li><li>Breakdown: <b>By Time &gt; Day</b></li><li>Kolom: Campaign, Ad set, Ad name, Amount spent, Impressions, Reach, Link clicks, 3-second video plays, ThruPlays, Messaging conversations started</li><li>Reports &gt; Export table data &gt; CSV</li></ol></div>
+ <div class="sd"><div class="card"><b>Cara export dari Ads Manager</b><ol class="mu" style="padding-left:18px;line-height:1.9;margin:12px 0 0"><li>Buka tab level <b>Ads</b></li><li>Atur rentang tanggal</li><li>Breakdown: <b>By Time &gt; Day</b> (agar tren harian muncul)</li><li>Kolom: Campaign, Ad set, Ad name, Amount spent, Impressions, Reach, Link clicks, 3-second video plays, ThruPlays, Messaging conversations started</li><li>Reports &gt; Export table data &gt; CSV</li></ol></div>
  <div class="card" style="display:flex;flex-direction:column;gap:12px"><b>Data tersimpan</b><div style="line-height:1.8">${rows.length?dly(d[0])+' – '+dly(d[d.length-1])+'<br>'+nf.format(rows.length)+' baris':'Belum ada data'}</div><div><span class="chip ${dup?'off':'ok'}">${dup} duplikat</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="bt g" data-a="audit">Cek duplikat</button><button class="bt r" data-a="wipe">Hapus semua data</button></div><div class="mu" style="font-size:11px">Data disimpan di browser kamu saja, tidak dikirim ke server.</div></div></div></div>`}
 function render(){document.querySelectorAll('.nv').forEach(a=>a.classList.toggle('on',a.dataset.v===S.v));const d=rows.map(r=>r.d).sort(),dup=rows.length-new Set(rows.map(kf)).size;
  $('#ds').innerHTML=rows.length?`Data tersimpan<br><b style="color:var(--ink)">${dly(d[0])} – ${dly(d[d.length-1])}</b><br>${nf.format(rows.length)} baris · ${dup} duplikat`:'Belum ada data';
@@ -165,20 +170,28 @@ function render(){document.querySelectorAll('.nv').forEach(a=>a.classList.toggle
  const T={dashboard:'Dashboard Meta Ads',kreatif:'Ranking Kreatif',campaign:'Campaign &amp; Ad Set'}[S.v];
  if(!rows.length){m.innerHTML=head(T)+'<div class="card" style="text-align:center;padding:48px"><p>Belum ada data. Upload file export dari Ads Manager untuk mulai.</p><a class="bt" href="#upload">Upload data</a></div>';return}
  if(S.from>S.to)[S.from,S.to]=[S.to,S.from];const cur=sel(S.from,S.to);let h=head(T)+fbar(S.v==='dashboard');
- if(S.v==='kreatif')h+=tbl('ad','Ranking Kreatif · CPR terendah di atas','Kreatif (Ad)','a',cur);
- else if(S.v==='campaign')h+=tbl('cp','Breakdown per Campaign','Campaign','c',cur)+tbl('as','Breakdown per Ad Set','Ad Set','s',cur);
- else{const len=diff(S.from,S.to)+1,pt=add(S.from,-1),pr=sel(add(pt,-(len-1)),pt),s=ag(cur),x=mt(s),ps=ag(pr),px=mt(ps),L=[],V=[];
-  for(let k=S.from;k<=S.to;k=add(k,1)){const q=ag(cur.filter(r=>r.d===k));L.push(k);V.push({s:q,m:mt(q)})}
+ if(S.v==='kreatif')h+=hasA()?tbl('ad','Ranking Kreatif · CPR terendah di atas','Kreatif (Ad)','a',cur):'<div class="card mu">Data yang tersimpan berasal dari export level Campaign, jadi belum ada data per iklan. Export ulang dengan level <b>Ads</b> (breakdown Day) untuk melihat ranking kreatif.</div>';
+ else if(S.v==='campaign')h+=tbl('cp','Breakdown per Campaign','Campaign','c',cur)+(hasS()?tbl('as','Breakdown per Ad Set','Ad Set','s',cur):'');
+ else{const len=diff(S.from,S.to)+1,pt=add(S.from,-1),pr=sel(add(pt,-(len-1)),pt),s=ag(cur),x=mt(s),ps=ag(pr),px=mt(ps),L=[],V=[],rng=cur.some(r=>r.e>r.d);HP=pr.length>0;const U=S.g==='week'?'Minggu':'Hari';
+  if(!rng){const wk=k=>S.g==='week'?add(k,-((new Date(k+'T00:00:00Z').getUTCDay()+6)%7)):k,B=new Map();cur.forEach(r=>{const b=wk(r.d);(B.get(b)||B.set(b,[]).get(b)).push(r)});
+   for(let k=wk(S.from);k<=S.to;k=add(k,S.g==='week'?7:1)){const q=ag(B.get(k)||[]);L.push(k);V.push({s:q,m:mt(q)})}}
   const cc=!s.rs?'nd':x.cpr<=S.t?'ok':x.cpr<=S.t*1.3?'kp':'off';
   h+=`<div class="g5">${kpi('Total Leads',nf.format(s.rs),dlt(s.rs,ps.rs,0,1))}${kpi('Budget Spent',rp(s.sp),dlt(s.sp,ps.sp,0,1))}${kpi('Avg CPR',s.rs?rp(x.cpr):'–',dlt(x.cpr,px.cpr,0,-1)||`<div class="d">Target ${rp(S.t)}</div>`,cc)}${kpi('CTR',pc(x.ctr),dlt(x.ctr,px.ctr,1,1))}${kpi('Hook Rate',s.p3?pc(x.hook):'–',dlt(x.hook,px.hook,1,1))}</div>
   <div class="g5">${kpi('CPC',rp(x.cpc),'','','ks')}${kpi('Click-to-Chat',pc(x.c2c,1),'','','ks')}${kpi('CPM',rp(x.cpm),'','','ks')}${kpi('Frequency',x.fr.toLocaleString('id-ID',{maximumFractionDigits:2}),'','','ks')}${kpi('Hold Rate',s.p3?pc(x.hold,1):'–','','','ks')}</div>
-  <div class="g2">${chart('Leads per Hari',L,V.map(v=>v.s.rs),'bar',fN)}${chart('CPR per Hari',L,V.map(v=>v.s.rs?v.m.cpr:null),'line',fR,S.t)}${chart('Spend per Hari',L,V.map(v=>v.s.sp),'bar',fR)}${chart('Hook Rate per Hari',L,V.map(v=>v.s.p3?v.m.hook:null),'line',fP)}</div>`
-  +tbl('ad','Ranking Kreatif · CPR terendah di atas','Kreatif (Ad)','a',cur,8)+'<a class="mu" href="#kreatif">Lihat semua kreatif →</a>'}
+  ${rng?'<div class="card mu">Export ini tidak memakai breakdown Day, jadi data dihitung per periode dan grafik harian tidak tersedia. Export ulang dengan By Time &gt; Day untuk melihat tren harian.</div>':`<div class="hd"><b style="font-size:16px">Tren ${S.g==='week'?'Mingguan':'Harian'}</b><span style="display:flex;gap:8px"><button class="bt sm ${S.g==='day'?'':'g'}" data-a="gr" data-g="day">Harian</button><button class="bt sm ${S.g==='week'?'':'g'}" data-a="gr" data-g="week">Mingguan</button></span></div><div class="g2">${chart('Leads per '+U,L,V.map(v=>v.s.rs),'bar',fN)}${chart('CPR per '+U,L,V.map(v=>v.s.rs?v.m.cpr:null),'line',fR,S.t)}${chart('Spend per '+U,L,V.map(v=>v.s.sp),'bar',fR)}${chart('Hook Rate per '+U,L,V.map(v=>v.s.p3?v.m.hook:null),'line',fP)}</div>`}`
+  +(hasA()?tbl('ad','Ranking Kreatif · CPR terendah di atas','Kreatif (Ad)','a',cur,8)+'<a class="mu" href="#kreatif">Lihat semua kreatif →</a>':tbl('cp','Ranking Campaign · CPR terendah di atas','Campaign','c',cur,8)+'<div class="mu">Export ini level Campaign. Untuk ranking kreatif per iklan, export dengan level Ads.</div>')}
  m.innerHTML=h}
 
 /* ---------- aksi ---------- */
+function rf(d){if(d){S.from=$('#f1').value||S.from;S.to=$('#f2').value||S.to}S.camp=$('#fc').value;const t=+$('#ft').value;if(t>0){S.t=t;localStorage.setItem('ia.t',t)}if($('#fk'))S.cmp=$('#fk').checked}
+function qr(r){const mx=rows.reduce((a,x)=>x.e>a?x.e:a,'');if(!mx)return;
+ if(r==='m0'){S.from=mx.slice(0,8)+'01';S.to=mx}
+ else if(r==='m1'){const y=+mx.slice(0,4),m=+mx.slice(5,7);S.from=new Date(Date.UTC(y,m-2,1)).toISOString().slice(0,10);S.to=new Date(Date.UTC(y,m-1,0)).toISOString().slice(0,10)}
+ else{S.to=mx;S.from=add(mx,-(+r-1))}}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
- if(a==='apply'){S.from=$('#f1').value||S.from;S.to=$('#f2').value||S.to;S.camp=$('#fc').value;const t=+$('#ft').value;if(t>0){S.t=t;localStorage.setItem('ia.t',t)}if($('#fk'))S.cmp=$('#fk').checked;render()}
+ if(a==='apply'){rf(1);render()}
+ else if(a==='rg'){rf(0);qr(b.dataset.r);render()}
+ else if(a==='gr'){rf(1);S.g=b.dataset.g;render()}
  else if(a==='reset'){defaults();render()}
  else if(a==='sort'){const o=S.sort[b.dataset.t];S.sort[b.dataset.t]={t:b.dataset.t,k:b.dataset.k,d:o&&o.k===b.dataset.k?-o.d:b.dataset.k==='k'||b.dataset.k==='cpr'?1:-1};render()}
  else if(a==='pick')$('#fi').click();
@@ -192,7 +205,7 @@ document.addEventListener('dragleave',e=>{if(e.target.closest('#dz'))$('#dz').cl
 document.addEventListener('drop',e=>{if(e.target.closest('#dz')){e.preventDefault();handleFile(e.dataTransfer.files[0])}});
 const route=()=>{const v=location.hash.slice(1);S.v=['dashboard','upload','kreatif','campaign'].includes(v)?v:'dashboard';render()};
 addEventListener('hashchange',route);
-(async()=>{try{rows=(await idb('readonly','rows'))||[]}catch(e){rows=[]}defaults();route()})();
+(async()=>{try{rows=((await idb('readonly','rows'))||[]).map(r=>({...r,e:r.e||r.d}))}catch(e){rows=[]}defaults();route()})();
 </script>
 </body>
 </html>
