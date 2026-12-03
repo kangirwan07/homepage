@@ -4,58 +4,70 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IrwanAds - Meta Ads Dashboard</title>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--b:#0866FF;--bd:#0B4FD1;--t:#E7F0FF;--ink:#14142B;--mu:#5B6078;--ln:#E6E8F0;--bg:#F7F8FC}
+:root{--b:#0866FF;--bd:#0B4FD1;--t:#E7F0FF;--ink:#14142B;--mu:#5B6078;--ln:#E6E8F0;--bg:#F7F8FC;--card:#fff;--ib:#D5D8E4;--row:#F0F1F6;--dz:#F5F9FF;--dzb:#9DC1FF;--okb:#D8F5E3;--okc:#0A6B36;--okl:#B7E8CB;--kpb:#FFF3C4;--kpc:#7A5300;--fxb:#FFE1C7;--fxc:#8A3B00;--ofb:#FFD9DE;--ofc:#9B1030;--erl:#F0B3BD;--ndb:#ECEEF4}
+[data-theme=dark]{--bd:#7DB2FF;--t:#13264A;--ink:#E8EAF2;--mu:#9AA1B8;--ln:#2A2F3D;--bg:#0E1017;--card:#171A23;--ib:#3A4052;--row:#202532;--dz:#10192B;--dzb:#2F5FB3;--okb:#12351F;--okc:#6EE7A0;--okl:#1E5A36;--kpb:#3A2F0B;--kpc:#F5D56B;--fxb:#3D2412;--fxc:#FFB27A;--ofb:#3E1720;--ofc:#FF8A9B;--erl:#6B2733;--ndb:#232838;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;font-family:'Roboto Mono',ui-monospace,monospace;color:var(--ink);background:var(--bg);font-size:13px}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);font-size:13px}
 a{color:inherit;text-decoration:none}
+.kv,td:nth-child(n+3),.sx b,input[type=date],input[type=number],.gt,.gq{font-family:'Roboto Mono',ui-monospace,monospace}
 .app{display:flex;min-height:100vh}
-aside{width:248px;flex:none;background:#fff;border-right:1px solid var(--ln);padding:24px 16px;display:flex;flex-direction:column;gap:24px;position:sticky;top:0;height:100vh}
+aside{width:248px;flex:none;background:var(--card);border-right:1px solid var(--ln);padding:24px 16px;display:flex;flex-direction:column;gap:24px;position:sticky;top:0;height:100vh}
 main{flex:1;min-width:0;padding:32px 40px;display:flex;flex-direction:column;gap:24px}
-.card{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:20px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:20px}
 .pf{background:var(--t);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center}
 .av,.pha{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
-.pha{border:2px dashed var(--b);background:#fff}
+.pha{border:2px dashed var(--b);background:var(--card)}
 .phl{display:inline-flex;width:117px;height:32px;border:2px dashed var(--b);border-radius:8px;background:var(--t);color:var(--bd);font-size:10px;font-weight:700;align-items:center;justify-content:center}
-.nv{display:block;padding:10px 12px;border-radius:10px;color:var(--mu)}
+.ld{display:none}[data-theme=dark] .ld{display:block}[data-theme=dark] span.ld{display:inline-flex}[data-theme=dark] .ll{display:none}
+.pill{background:#fff;border-radius:8px;padding:4px 8px;width:auto;height:40px}
+.nv{display:block;padding:10px 12px;border-radius:10px;color:var(--mu);font-weight:500}
 .nv.on{background:var(--t);color:var(--bd);font-weight:700}
 .mu,.kl{color:var(--mu)}
-.kl{font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+.kl{font-size:11px;letter-spacing:.05em;text-transform:uppercase;font-weight:500}
 .kv{font-size:26px;font-weight:700;margin-top:8px}
 .ks .kv{font-size:19px;margin-top:6px}
-.d{font-size:12px;margin-top:6px}.up{color:#0A6B36}.dn{color:#9B1030}
-.k.ok{background:#D8F5E3;border-color:#B7E8CB;color:#0A6B36}.k.kp{background:#FFF3C4;color:#7A5300}.k.off{background:#FFD9DE;color:#9B1030}.k.nd{background:#ECEEF4}
+.d{font-size:12px;margin-top:6px}.up{color:var(--okc)}.dn{color:var(--ofc)}
+.k.ok{background:var(--okb);border-color:var(--okl);color:var(--okc)}.k.kp{background:var(--kpb);color:var(--kpc)}.k.off{background:var(--ofb);color:var(--ofc)}.k.nd{background:var(--ndb)}
 .k.ok .kl,.k.kp .kl,.k.off .kl{color:inherit}
 .chip{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
-.ok{background:#D8F5E3;color:#0A6B36}.kp{background:#FFF3C4;color:#7A5300}.fx{background:#FFE1C7;color:#8A3B00}.off{background:#FFD9DE;color:#9B1030}.nd{background:#ECEEF4;color:var(--mu)}
+.ok{background:var(--okb);color:var(--okc)}.kp{background:var(--kpb);color:var(--kpc)}.fx{background:var(--fxb);color:var(--fxc)}.off{background:var(--ofb);color:var(--ofc)}.nd{background:var(--ndb);color:var(--mu)}
 .g5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .hd{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}h1{margin:0;font-size:26px}
 .fb{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;padding:16px 20px}
 .fb label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--mu)}.fb .ck{flex-direction:row;align-items:center;gap:8px;font-size:13px;color:var(--ink);padding-bottom:10px}.sp{flex:1}
-input,select{font:inherit;color:var(--ink);padding:10px 12px;border:1px solid #D5D8E4;border-radius:10px;background:#fff}
-.bt{font:inherit;font-weight:700;padding:11px 20px;border-radius:10px;border:0;background:var(--b);color:#fff;cursor:pointer;display:inline-block}.bt.g{background:#fff;color:var(--ink);border:1px solid #D5D8E4;font-weight:400}.bt.r{background:#fff;color:#9B1030;border:1px solid #F0B3BD;font-weight:400}
+input,select{font:inherit;color:var(--ink);padding:10px 12px;border:1px solid var(--ib);border-radius:10px;background:var(--card)}
+.bt{font:inherit;font-weight:700;padding:11px 20px;border-radius:10px;border:0;background:var(--b);color:#fff;cursor:pointer;display:inline-block}.bt.g{background:var(--card);color:var(--ink);border:1px solid var(--ib);font-weight:500}.bt.r{background:var(--card);color:var(--ofc);border:1px solid var(--erl);font-weight:500}
 .bt.sm{padding:6px 12px;font-size:12px}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}
-th{text-align:right;font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;padding:12px 14px;border-bottom:1px solid var(--ln);cursor:pointer;white-space:nowrap}
-td{text-align:right;padding:13px 14px;border-bottom:1px solid #F0F1F6;white-space:nowrap}
+th{text-align:right;font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;padding:12px 14px;border-bottom:1px solid var(--ln);cursor:pointer;white-space:nowrap;font-weight:500}
+td{text-align:right;padding:13px 14px;border-bottom:1px solid var(--row);white-space:nowrap}
 th:first-child,td:first-child{text-align:left}th:nth-child(2),td:nth-child(2){text-align:center}
 tr.t td{background:var(--t);font-weight:700;border:0}
-.dz{border:2px dashed #9DC1FF;background:#F5F9FF;border-radius:20px;padding:40px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}.dz.o{background:var(--t)}
+.dz{border:2px dashed var(--dzb);background:var(--dz);border-radius:20px;padding:40px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}.dz.o{background:var(--t)}
 .two{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}.col{flex:1;min-width:320px;display:flex;flex-direction:column;gap:24px}.sd{width:340px;max-width:100%;display:flex;flex-direction:column;gap:24px}
-.er{background:#FFD9DE;color:#9B1030;border-color:#F0B3BD}
-.cl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 16px;font-size:12px}.cl span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#0A6B36;margin-right:8px}.cl .x:before{background:#B5B9C9}
+.er{background:var(--ofb);color:var(--ofc);border-color:var(--erl)}
+.cl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 16px;font-size:12px}.cl span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--okc);margin-right:8px}.cl .x:before{background:var(--mu)}
 .sx{background:var(--bg);border-radius:12px;padding:14px}.sx b{display:block;font-size:22px;margin-top:4px}
+.gl{stroke:var(--ln)}.gt{fill:var(--mu)}.gb{fill:var(--b)}.gs{fill:none;stroke:var(--b);stroke-width:2.5;stroke-linejoin:round}.gr{stroke:var(--ofc)}.gq{fill:var(--ofc)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--mu);font-size:12px;cursor:pointer;position:relative}
+.sw input{position:absolute;opacity:0;width:0;height:0}
+.sw i{width:40px;height:22px;border-radius:999px;background:var(--ib);position:relative;transition:.2s;flex:none}
+.sw i:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+i{background:var(--b)}.sw input:checked+i:after{left:21px}.sw input:focus-visible+i{outline:2px solid var(--b);outline-offset:2px}
 @media(max-width:900px){.app{flex-direction:column}aside{width:auto;height:auto;position:static}main{padding:20px}.g5{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}.cl{grid-template-columns:1fr 1fr}}
 </style>
 <script>
-function phL(i){i.outerHTML='<span class="phl">LOGO 468×128</span>'}
+try{document.documentElement.dataset.theme=localStorage.getItem('ia.theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}
+function phL(i){i.outerHTML='<span class="phl ll">LOGO 468×128</span>'}
+function phD(i){i.onerror=function(){i.outerHTML='<span class="phl ld">LOGO 468×128</span>'};i.src='assets/logo.png';i.className='ld pill'}
 function phA(i){i.outerHTML='<span class="pha"></span>'}
 </script>
 </head>
 <body>
 <div class="app">
 <aside>
-<img src="assets/logo.png" alt="IrwanAds" width="117" height="32" onerror="phL(this)">
+<div><img class="ll" src="assets/logo.png" alt="IrwanAds" width="117" height="32" onerror="phL(this)"><img class="ld" src="assets/logo-dark.png" alt="IrwanAds" width="117" height="32" onerror="phD(this)"></div>
 <div class="pf"><img class="av" src="assets/foto-profil.jpg" alt="Irwan" onerror="phA(this)"><div><b>Irwan</b><br><span class="mu" style="font-size:11px">Ads Specialist</span></div></div>
 <nav>
 <div class="kl" style="padding:0 12px 8px">Menu</div>
@@ -64,7 +76,8 @@ function phA(i){i.outerHTML='<span class="pha"></span>'}
 <a class="nv" data-v="kreatif" href="#kreatif">Kreatif</a>
 <a class="nv" data-v="campaign" href="#campaign">Campaign</a>
 </nav>
-<div id="ds" class="mu" style="margin-top:auto;font-size:11px;line-height:1.7"></div>
+<label class="sw" style="margin-top:auto"><span>Mode gelap</span><input type="checkbox" id="dk" role="switch"><i></i></label>
+<div id="ds" class="mu" style="font-size:11px;line-height:1.7"></div>
 </aside>
 <main id="main"></main>
 </div>
@@ -85,12 +98,12 @@ const fN=(v,a)=>a?cp(v):nf.format(v),fR=(v,a)=>a?cp(v):rp(v),fP=(v,a)=>pc(v,a?0:
 const idb=(m,k,v)=>new Promise((ok,no)=>{const r=indexedDB.open('irwanads',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onerror=()=>no(r.error);r.onsuccess=()=>{const t=r.result.transaction('kv',m),s=t.objectStore('kv'),q=m==='readonly'?s.get(k):s.put(v,k);t.oncomplete=()=>ok(q.result);t.onerror=()=>no(t.error)}});
 
 let rows=[],S={v:'dashboard',from:'',to:'',camp:'All',cmp:true,t:+localStorage.getItem('ia.t')||25000,mode:'merge',p:null,err:'',sort:{},g:'day'};
-const kf=r=>[r.d,r.e||r.d,r.c,r.s,r.a].join('|'),hasA=()=>rows.some(r=>r.a),hasS=()=>rows.some(r=>r.s);
+const kf=r=>[r.d,r.e||r.d,r.c,r.s,r.a].join('|'),hasA=()=>rows.some(r=>r.a),hasS=()=>rows.some(r=>r.s),hasC=()=>rows.some(r=>r.c);
 
 /* ---------- import: kolom, angka, tanggal ---------- */
 const COLS={d:['day','hari','date','tanggal'],c:['campaign name','nama kampanye'],s:['ad set name','nama set iklan'],a:['ad name','nama iklan'],sp:['amount spent','jumlah yang dibelanjakan','jumlah dibelanjakan'],im:['impressions','tayangan'],re:['reach','jangkauan'],lc:['link clicks','klik tautan'],p3:['3-second video plays','pemutaran video 3 detik'],tp:['thruplays','thruplay'],rs:['messaging conversations started','percakapan perpesanan dimulai','percakapan pesan dimulai','results','hasil']};
 const LBL={d:'Day',c:'Campaign name',s:'Ad set name',a:'Ad name',sp:'Amount spent',im:'Impressions',re:'Reach',lc:'Link clicks',p3:'3-second video plays',tp:'ThruPlays',rs:'Messaging conversations started'};
-const REQ=['c','sp','im','lc','rs'];
+const REQ=['sp','im','lc','rs'];
 function fc(h,al){const bad=/cost|cpc|cpm|ctr|rate|biaya|unique|unik|rank|per /,x=h.map(s=>s.toLowerCase().trim());for(const a of al){const i=x.indexOf(a);if(i>-1)return i}for(const a of al){const i=x.findIndex(s=>s.includes(a)&&!bad.test(s));if(i>-1)return i}return -1}
 function num(v){if(typeof v==='number')return v;let s=String(v==null?'':v).replace(/[^\d.,-]/g,'');if(!s||s==='-')return 0;const c=s.lastIndexOf(','),d=s.lastIndexOf('.');
  if(c>-1&&d>-1)s=c>d?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');else if(c>-1)s=/,\d{1,2}$/.test(s)?s.replace(',','.'):s.replace(/,/g,'');else if(d>-1&&/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');const n=parseFloat(s);return isNaN(n)?0:n}
@@ -109,10 +122,9 @@ function analyze(t,name){const h=t[0]?t[0].map(String):[],ix={};for(const k in C
  const m=new Map();let skip=0,dup=0;
  for(const r of t.slice(1)){if(r.every(x=>x===''))continue;const g=k=>ix[k]>-1?r[ix[k]]:'',d=dateKey(ix.d>-1?g('d'):g('ds'));if(!d){skip++;continue}
   const e=ix.d>-1?d:(ix.de>-1&&dateKey(g('de')))||d,
-  o={d,e,c:String(g('c')),s:String(g('s')),a:String(g('a')),sp:num(g('sp')),im:num(g('im')),re:num(g('re')),lc:num(g('lc')),p3:num(g('p3')),tp:num(g('tp')),rs:num(g('rs'))},k=kf(o);if(m.has(k))dup++;else m.set(k,o)}
- if(dup)return{err:'DIBATALKAN: '+dup+' baris punya kunci yang sama (Tanggal + Campaign + Ad Set + Ad). Biasanya karena export memakai breakdown tambahan (umur, gender, placement). Export ulang tanpa breakdown selain Day. Tidak ada data yang diubah.'};
+  o={d,e,c:String(g('c')),s:String(g('s')),a:String(g('a')),sp:num(g('sp')),im:num(g('im')),re:num(g('re')),lc:num(g('lc')),p3:num(g('p3')),tp:num(g('tp')),rs:num(g('rs'))},k=kf(o);if(m.has(k)){dup++;const x=m.get(k);for(const f of['sp','im','re','lc','p3','tp','rs'])x[f]+=o[f]}else m.set(k,o)}
  if(!m.size)return{err:'Tidak ada baris valid. Pastikan ada kolom tanggal (Day atau Reporting starts).'};
- const vs=[...m.values()],p={name,m,skip,ix,hr:vs.some(o=>o.e>o.d),from:vs.reduce((a,o)=>o.d<a?o.d:a,'9999'),to:vs.reduce((a,o)=>o.e>a?o.e:a,'0000')};
+ const vs=[...m.values()],p={name,m,skip,ix,mg:dup,hr:vs.some(o=>o.e>o.d),from:vs.reduce((a,o)=>o.d<a?o.d:a,'9999'),to:vs.reduce((a,o)=>o.e>a?o.e:a,'0000')};
  const old=new Map(rows.map(r=>[kf(r),r]));let n=0,u=0,s=0;m.forEach((o,k)=>{const x=old.get(k);if(!x)n++;else if(['sp','im','re','lc','p3','tp','rs'].some(f=>x[f]!==o[f]))u++;else s++});
  p.n=n;p.u=u;p.s=s;p.ov=rows.filter(r=>cf(r,p)).length;return p}
 async function handleFile(f){if(!f)return;S.err='';S.p=null;try{const a=analyze(await readTable(f),f.name);if(a.err)S.err=a.err;else S.p=a}catch(e){S.err='Gagal membaca file: '+e.message}render()}
@@ -134,11 +146,11 @@ const kpi=(l,v,d,c,x)=>`<div class="card k ${x||''} ${c||''}"><div class="kl">${
 
 /* ---------- grafik SVG ---------- */
 function chart(title,L,V,kind,f,line){const W=600,H=170,l=48,b=22,tp=10,r=8,n=L.length,mx=Math.max(...V.filter(v=>v!=null),line||0,1)*1.1,X=i=>l+(i+.5)*(W-l-r)/n,Y=v=>tp+(H-tp-b)*(1-v/mx);let g='',d='';
- for(let i=0;i<=3;i++){const v=mx*i/3;g+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E6E8F0"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end" font-size="10" fill="#5B6078">${f(v,1)}</text>`}
- if(kind==='bar'){const w=Math.max((W-l-r)/n*.7,1);V.forEach((v,i)=>{if(v!=null)d+=`<rect x="${X(i)-w/2}" y="${Y(v)}" width="${w}" height="${Math.max(H-b-Y(v),0)}" rx="2" fill="#0866FF"><title>${lb(L[i])}: ${f(v)}</title></rect>`})}
- else{let p='',pen=0;V.forEach((v,i)=>{if(v==null){pen=0;return}p+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen=1});d=`<path d="${p}" fill="none" stroke="#0866FF" stroke-width="2.5" stroke-linejoin="round"/>`+V.map((v,i)=>v==null?'':`<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="#0866FF"><title>${lb(L[i])}: ${f(v)}</title></circle>`).join('')}
- if(line)d+=`<line x1="${l}" x2="${W-r}" y1="${Y(line)}" y2="${Y(line)}" stroke="#9B1030" stroke-dasharray="6 5"/><text x="${W-r}" y="${Y(line)-5}" text-anchor="end" font-size="10" fill="#9B1030">Target ${rp(line)}</text>`;
- const xl=[...new Set([0,n>>1,n-1])].map(i=>`<text x="${X(i)}" y="${H-5}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}" font-size="10" fill="#5B6078">${lb(L[i])}</text>`).join('');
+ for(let i=0;i<=3;i++){const v=mx*i/3;g+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end" font-size="10" class="gt">${f(v,1)}</text>`}
+ if(kind==='bar'){const w=Math.max((W-l-r)/n*.7,1);V.forEach((v,i)=>{if(v!=null)d+=`<rect x="${X(i)-w/2}" y="${Y(v)}" width="${w}" height="${Math.max(H-b-Y(v),0)}" rx="2" class="gb"><title>${lb(L[i])}: ${f(v)}</title></rect>`})}
+ else{let p='',pen=0;V.forEach((v,i)=>{if(v==null){pen=0;return}p+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen=1});d=`<path d="${p}" class="gs"/>`+V.map((v,i)=>v==null?'':`<circle cx="${X(i)}" cy="${Y(v)}" r="3" class="gb"><title>${lb(L[i])}: ${f(v)}</title></circle>`).join('')}
+ if(line)d+=`<line x1="${l}" x2="${W-r}" y1="${Y(line)}" y2="${Y(line)}" class="gr" stroke-dasharray="6 5"/><text x="${W-r}" y="${Y(line)-5}" text-anchor="end" font-size="10" class="gq">Target ${rp(line)}</text>`;
+ const xl=[...new Set([0,n>>1,n-1])].map(i=>`<text x="${X(i)}" y="${H-5}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}" font-size="10" class="gt">${lb(L[i])}</text>`).join('');
  return`<div class="card"><b>${title}</b><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${title}">${g}${d}${xl}</svg></div>`}
 
 /* ---------- tabel (klik header untuk urutkan) ---------- */
@@ -153,16 +165,16 @@ function tbl(id,title,first,key,a,lim){const g={};a.forEach(r=>(g[r[key]]=g[r[ke
 
 /* ---------- tampilan ---------- */
 const head=(t,c)=>`<div class="mu">IrwanAds / <b style="color:var(--ink)">${c||t}</b></div><div class="hd"><h1>${t}</h1>${rows.length?`<span class="chip nd">${nf.format(rows.length)} baris tersimpan</span>`:''}</div>`;
-const fbar=cmp=>`<div class="card fb"><label>DARI<input type="date" id="f1" value="${S.from}"></label><label>SAMPAI<input type="date" id="f2" value="${S.to}"></label><label>CAMPAIGN<select id="fc">${['All',...new Set(rows.map(r=>r.c))].map(c=>`<option ${c===S.camp?'selected':''}>${esc(c)}</option>`).join('')}</select></label><label>TARGET CPR (Rp)<input type="number" id="ft" min="1000" step="500" value="${S.t}" style="width:130px"></label>${cmp?`<label class="ck"><input type="checkbox" id="fk" ${S.cmp?'checked':''}>Bandingkan periode sebelumnya</label>`:''}<span class="sp"></span><button class="bt g" data-a="reset">Reset</button><button class="bt" data-a="apply">Terapkan</button><div style="flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="kl">Pintasan</span>${[['7','7 hari'],['14','14 hari'],['30','30 hari'],['m0','Bulan ini'],['m1','Bulan lalu']].map(([r,t])=>`<button class="bt g sm" data-a="rg" data-r="${r}">${t}</button>`).join('')}</div></div>`;
+const fbar=cmp=>`<div class="card fb"><label>DARI<input type="date" id="f1" value="${S.from}"></label><label>SAMPAI<input type="date" id="f2" value="${S.to}"></label><label>CAMPAIGN<select id="fc">${['All',...new Set(rows.map(r=>r.c).filter(Boolean))].map(c=>`<option ${c===S.camp?'selected':''}>${esc(c)}</option>`).join('')}</select></label><label>TARGET CPR (Rp)<input type="number" id="ft" min="1000" step="500" value="${S.t}" style="width:130px"></label>${cmp?`<label class="ck"><input type="checkbox" id="fk" ${S.cmp?'checked':''}>Bandingkan periode sebelumnya</label>`:''}<span class="sp"></span><button class="bt g" data-a="reset">Reset</button><button class="bt" data-a="apply">Terapkan</button><div style="flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="kl">Pintasan</span>${[['7','7 hari'],['14','14 hari'],['30','30 hari'],['m0','Bulan ini'],['m1','Bulan lalu']].map(([r,t])=>`<button class="bt g sm" data-a="rg" data-r="${r}">${t}</button>`).join('')}</div></div>`;
 function upload(){const p=S.p,d=rows.map(r=>r.d).sort(),dup=rows.length-new Set(rows.map(kf)).size;
  return head('Upload data Meta Ads','Upload Data')+`<div class="two"><div class="col"><div id="dz" class="dz"><div style="font-size:18px;font-weight:700">Tarik file ke sini</div><div class="mu">CSV atau XLSX dari Ads Manager · disarankan level Ad + breakdown Day</div><button class="bt" data-a="pick">Pilih file</button><input type="file" id="fi" accept=".csv,.xlsx,.xls" hidden></div>${S.err?`<div class="card er">${esc(S.err)}</div>`:''}
  ${p?`<div class="card" style="display:flex;flex-direction:column;gap:20px"><div class="hd"><div><b>${esc(p.name)}</b><div class="mu" style="margin-top:4px">${nf.format(p.m.size)} baris · ${dly(p.from)} – ${dly(p.to)}</div></div><span class="chip ok">Siap diproses</span></div>
  <div><div class="kl" style="margin-bottom:10px">Kolom terdeteksi (${Object.keys(COLS).filter(k=>p.ix[k]>-1).length} dari 11)</div><div class="cl">${Object.keys(COLS).map(k=>`<span class="${p.ix[k]>-1?'':'x'}">${LBL[k]}</span>`).join('')}</div></div>
  <div class="g5" style="grid-template-columns:repeat(3,1fr)"><div class="sx"><span class="kl">Baru</span><b>${nf.format(p.n)}</b></div><div class="sx"><span class="kl">Diperbarui</span><b>${nf.format(p.u)}</b></div><div class="sx"><span class="kl">Sama, tidak berubah</span><b>${nf.format(p.s)}</b></div></div>
- ${p.skip?`<div class="mu">${p.skip} baris dilewati (mis. baris total tanpa tanggal).</div>`:''}${p.hr?`<div class="mu">Export tanpa breakdown Day: tiap baris = total satu periode (${dly(p.from)} – ${dly(p.to)}), jadi grafik harian tidak tersedia.</div>`:''}${p.ov?`<div class="mu">${p.ov} baris lama yang tumpang tindih dengan periode ini akan diganti agar tidak terhitung dua kali.</div>`:''}
+ ${p.skip?`<div class="mu">${p.skip} baris dilewati (mis. baris total tanpa tanggal).</div>`:''}${p.hr?`<div class="mu">Export tanpa breakdown Day: tiap baris = total satu periode (${dly(p.from)} – ${dly(p.to)}), jadi grafik harian tidak tersedia.</div>`:''}${p.ov?`<div class="mu">${p.ov} baris lama yang tumpang tindih dengan periode ini akan diganti agar tidak terhitung dua kali.</div>`:''}${p.mg?`<div class="mu">${p.mg} baris dengan Tanggal + Campaign + Ad Set + Ad yang sama digabung (dijumlahkan) menjadi satu baris.</div>`:''}${['c','s','a'].some(k=>p.ix[k]<0)?`<div style="color:var(--fxc)">Kolom ${['c','s','a'].filter(k=>p.ix[k]<0).map(k=>LBL[k]).join(', ')} tidak ada di file ini. Tambahkan lewat Columns &gt; Customize di tab Ads agar filter campaign dan breakdown lengkap.</div>`:''}
  <div style="display:flex;flex-direction:column;gap:10px"><label><input type="radio" name="mode" value="merge" ${S.mode==='merge'?'checked':''}> <b>Gabung, tanpa duplikat</b><br><span class="mu">Baris yang sama ditimpa, baris baru ditambahkan.</span></label><label><input type="radio" name="mode" value="replace" ${S.mode==='replace'?'checked':''}> <b>Ganti total</b><br><span class="mu">Hapus semua data lama, pakai isi file ini saja.</span></label></div>
  <div style="display:flex;gap:8px"><button class="bt" data-a="proc">Proses &amp; buka dashboard</button><button class="bt g" data-a="cancel">Batal</button></div></div>`:''}</div>
- <div class="sd"><div class="card"><b>Cara export dari Ads Manager</b><ol class="mu" style="padding-left:18px;line-height:1.9;margin:12px 0 0"><li>Buka tab level <b>Ads</b></li><li>Atur rentang tanggal</li><li>Breakdown: <b>By Time &gt; Day</b> (agar tren harian muncul)</li><li>Kolom: Campaign, Ad set, Ad name, Amount spent, Impressions, Reach, Link clicks, 3-second video plays, ThruPlays, Messaging conversations started</li><li>Reports &gt; Export table data &gt; CSV</li></ol></div>
+ <div class="sd"><div class="card"><b>Cara export dari Ads Manager</b><ol class="mu" style="padding-left:18px;line-height:1.9;margin:12px 0 0"><li>Buka tab level <b>Ads</b></li><li>Atur rentang tanggal</li><li>Breakdown: <b>By Time &gt; Day</b> (agar tren harian muncul)</li><li>Columns &gt; Customize: pastikan <b>Campaign name</b> dan <b>Ad set name</b> ikut tampil bersama Ad name, Amount spent, Impressions, Reach, Link clicks, 3-second video plays, ThruPlays, Messaging conversations started</li><li>Reports &gt; Export table data &gt; CSV</li></ol></div>
  <div class="card" style="display:flex;flex-direction:column;gap:12px"><b>Data tersimpan</b><div style="line-height:1.8">${rows.length?dly(d[0])+' – '+dly(d[d.length-1])+'<br>'+nf.format(rows.length)+' baris':'Belum ada data'}</div><div><span class="chip ${dup?'off':'ok'}">${dup} duplikat</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="bt g" data-a="audit">Cek duplikat</button><button class="bt r" data-a="wipe">Hapus semua data</button></div><div class="mu" style="font-size:11px">Data disimpan di browser kamu saja, tidak dikirim ke server.</div></div></div></div>`}
 function render(){document.querySelectorAll('.nv').forEach(a=>a.classList.toggle('on',a.dataset.v===S.v));const d=rows.map(r=>r.d).sort(),dup=rows.length-new Set(rows.map(kf)).size;
  $('#ds').innerHTML=rows.length?`Data tersimpan<br><b style="color:var(--ink)">${dly(d[0])} – ${dly(d[d.length-1])}</b><br>${nf.format(rows.length)} baris · ${dup} duplikat`:'Belum ada data';
@@ -171,7 +183,7 @@ function render(){document.querySelectorAll('.nv').forEach(a=>a.classList.toggle
  if(!rows.length){m.innerHTML=head(T)+'<div class="card" style="text-align:center;padding:48px"><p>Belum ada data. Upload file export dari Ads Manager untuk mulai.</p><a class="bt" href="#upload">Upload data</a></div>';return}
  if(S.from>S.to)[S.from,S.to]=[S.to,S.from];const cur=sel(S.from,S.to);let h=head(T)+fbar(S.v==='dashboard');
  if(S.v==='kreatif')h+=hasA()?tbl('ad','Ranking Kreatif · CPR terendah di atas','Kreatif (Ad)','a',cur):'<div class="card mu">Data yang tersimpan berasal dari export level Campaign, jadi belum ada data per iklan. Export ulang dengan level <b>Ads</b> (breakdown Day) untuk melihat ranking kreatif.</div>';
- else if(S.v==='campaign')h+=tbl('cp','Breakdown per Campaign','Campaign','c',cur)+(hasS()?tbl('as','Breakdown per Ad Set','Ad Set','s',cur):'');
+ else if(S.v==='campaign')h+=(hasC()?tbl('cp','Breakdown per Campaign','Campaign','c',cur):'<div class="card mu">Export yang tersimpan tidak memuat kolom Campaign name, jadi data per campaign belum tersedia.</div>')+(hasS()?tbl('as','Breakdown per Ad Set','Ad Set','s',cur):'');
  else{const len=diff(S.from,S.to)+1,pt=add(S.from,-1),pr=sel(add(pt,-(len-1)),pt),s=ag(cur),x=mt(s),ps=ag(pr),px=mt(ps),L=[],V=[],rng=cur.some(r=>r.e>r.d);HP=pr.length>0;const U=S.g==='week'?'Minggu':'Hari';
   if(!rng){const wk=k=>S.g==='week'?add(k,-((new Date(k+'T00:00:00Z').getUTCDay()+6)%7)):k,B=new Map();cur.forEach(r=>{const b=wk(r.d);(B.get(b)||B.set(b,[]).get(b)).push(r)});
    for(let k=wk(S.from);k<=S.to;k=add(k,S.g==='week'?7:1)){const q=ag(B.get(k)||[]);L.push(k);V.push({s:q,m:mt(q)})}}
@@ -199,12 +211,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  else if(a==='cancel'){S.p=null;S.err='';render()}
  else if(a==='audit'){const d=rows.length-new Set(rows.map(kf)).size;alert('Total baris: '+rows.length+'\nBaris duplikat: '+d)}
  else if(a==='wipe'&&confirm('Hapus SEMUA data yang tersimpan di browser ini?')){try{await idb('readwrite','rows',[])}catch(x){}rows=[];defaults();render()}});
-document.addEventListener('change',e=>{if(e.target.id==='fi')handleFile(e.target.files[0]);if(e.target.name==='mode')S.mode=e.target.value});
+document.addEventListener('change',e=>{if(e.target.id==='dk'){const t=e.target.checked?'dark':'light';document.documentElement.dataset.theme=t;try{localStorage.setItem('ia.theme',t)}catch(x){}}if(e.target.id==='fi')handleFile(e.target.files[0]);if(e.target.name==='mode')S.mode=e.target.value});
 document.addEventListener('dragover',e=>{if(e.target.closest('#dz')){e.preventDefault();$('#dz').classList.add('o')}});
 document.addEventListener('dragleave',e=>{if(e.target.closest('#dz'))$('#dz').classList.remove('o')});
 document.addEventListener('drop',e=>{if(e.target.closest('#dz')){e.preventDefault();handleFile(e.dataTransfer.files[0])}});
 const route=()=>{const v=location.hash.slice(1);S.v=['dashboard','upload','kreatif','campaign'].includes(v)?v:'dashboard';render()};
-addEventListener('hashchange',route);
+addEventListener('hashchange',route);$('#dk').checked=document.documentElement.dataset.theme==='dark';
 (async()=>{try{rows=((await idb('readonly','rows'))||[]).map(r=>({...r,e:r.e||r.d}))}catch(e){rows=[]}defaults();route()})();
 </script>
 </body>
