@@ -128,7 +128,7 @@ async function startApp(){const {data:{session}}=await sb.auth.getSession();if(!
  APP_ROLE=role;document.body.dataset.role=role;document.getElementById('authveil').style.display='none';document.getElementById('authuser').textContent=APP_USER.email||'';document.getElementById('rolechip').textContent=role.toUpperCase();setViewerUI();
  try{rows=((await idb('readonly','rows'))||[]).map(r=>({...r,e:r.e||r.d}))}catch(e){alert('Gagal memuat Meta Ads: '+e.message);rows=[]}defaults();for(const t of['leads','closing']){try{DB2[t]=(await idb('readonly',t))||[]}catch(e){alert('Gagal memuat '+t+': '+e.message)}dfl2(t)}route();
 }
-document.getElementById('googleLogin').addEventListener('click',async()=>{setAuthMessage('Mengalihkan ke Google…');const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}});if(error)setAuthMessage(error.message)});
+document.getElementById('googleLogin').addEventListener('click',async()=>{setAuthMessage('Mengalihkan ke Google…');const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:'https://irwansaputra.my.id/irwanads/'}});if(error)setAuthMessage(error.message)});
 document.getElementById('logoutBtn').addEventListener('click',async()=>{await sb.auth.signOut();location.reload()});
 sb.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){APP_ROLE=null;APP_USER=null;document.getElementById('authveil').style.display='flex'}});
 
