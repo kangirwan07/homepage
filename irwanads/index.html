@@ -61,6 +61,9 @@ textarea{font:inherit;color:var(--ink);padding:10px 12px;border:1px solid var(--
 .n{font-family:'Roboto Mono',ui-monospace,monospace}.hb{display:grid;grid-template-columns:150px 1fr 100px;gap:8px;align-items:center;margin-top:10px}.hb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar{background:var(--row);border-radius:6px;height:10px}.bar i{display:block;height:100%;background:var(--b);border-radius:6px}.hb b{text-align:right}
 .lt th,.lt td{text-align:left!important;white-space:normal}.lt td{font-family:'Inter',system-ui,sans-serif!important;max-width:260px}
 @media(max-width:900px){.app{flex-direction:column}aside{width:auto;height:auto;position:static}main{padding:20px}.g5{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}.cl{grid-template-columns:1fr 1fr}}
+
+/* Auth & role controls */
+body[data-role=viewer] [data-a=pick],body[data-role=viewer] [data-a=proc],body[data-role=viewer] [data-a=wipe],body[data-role=viewer] [data-a=pick2],body[data-role=viewer] [data-a=proc2],body[data-role=viewer] [data-a=add2],body[data-role=viewer] [data-a=del2],body[data-role=viewer] [data-a=wipe2],body[data-role=viewer] .nv[data-v=upload],body[data-role=viewer] .nv[data-v=leads-upload],body[data-role=viewer] .nv[data-v=closing-upload]{display:none!important} .authveil{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}.authbox{width:min(420px,100%);background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:28px;box-shadow:0 18px 60px #0002}.authbox h1{font-size:22px;margin:0 0 8px}.authbox p{color:var(--mu);line-height:1.6}.authbox .bt{width:100%;margin-top:12px}.authmsg{font-size:12px;color:var(--ofc);margin-top:12px}.rolechip{display:inline-block;border-radius:20px;padding:3px 8px;background:var(--t);color:var(--bd);font-size:10px;font-weight:700;margin-top:4px}.authuser{font-size:10px;color:var(--mu);overflow-wrap:anywhere;margin-top:4px}.viewer-note{padding:12px 14px;border-radius:10px;background:var(--t);color:var(--bd);margin-bottom:12px}
 </style>
 <script>
 try{document.documentElement.dataset.theme=localStorage.getItem('ia.theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}
@@ -70,10 +73,12 @@ function phA(i){i.outerHTML='<span class="pha"></span>'}
 </script>
 </head>
 <body>
+<div id="authveil" class="authveil"><div class="authbox"><h1>IrwanAds Dashboard</h1><p>Login menggunakan akun Google yang telah mendapatkan izin akses.</p><button class="bt" id="googleLogin">Masuk dengan Google</button><div id="authmsg" class="authmsg"></div></div></div>
+
 <div class="app">
 <aside>
 <div><img class="ll" src="assets/logo.png" alt="IrwanAds" width="117" height="32" onerror="phL(this)"><img class="ld" src="assets/logo-dark.png" alt="IrwanAds" width="117" height="32" onerror="phD(this)"></div>
-<div class="pf"><img class="av" src="assets/foto-profil.jpg" alt="Irwan" onerror="phA(this)"><div><b>Irwan</b><br><span class="mu" style="font-size:11px">Ads Specialist</span></div></div>
+<div class="pf"><img class="av" src="assets/foto-profil.jpg" alt="Irwan" onerror="phA(this)"><div><b>Irwan</b><br><span class="mu" style="font-size:11px">Ads Specialist</span><div id="authuser" class="authuser"></div><div id="rolechip" class="rolechip"></div></div><button class="bt g sm" id="logoutBtn" style="margin-left:auto">Keluar</button></div>
 <nav>
 <div class="kl" style="padding:0 12px 8px">Menu</div>
 <details class="gp" name="nav" open><summary>Meta Ads</summary><a class="nv" data-v="dashboard" href="#dashboard">Dashboard</a><a class="nv" data-v="upload" href="#upload">Upload Data</a><a class="nv" data-v="kreatif" href="#kreatif">Kreatif</a><a class="nv" data-v="campaign" href="#campaign">Campaign</a></details>
@@ -86,6 +91,7 @@ function phA(i){i.outerHTML='<span class="pha"></span>'}
 <main id="main"></main>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $=s=>document.querySelector(s),p2=n=>String(n).padStart(2,'0');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -98,8 +104,33 @@ const diff=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 const cp=(v,a)=>v>=1e6?(v/1e6).toLocaleString('id-ID',{maximumFractionDigits:1})+' jt':v>=1e3?Math.round(v/1e3)+' rb':String(Math.round(v));
 const fN=(v,a)=>a?cp(v):nf.format(v),fR=(v,a)=>a?cp(v):rp(v),fP=(v,a)=>pc(v,a?0:2);
 
-/* ---------- penyimpanan (IndexedDB, di browser kamu) ---------- */
-const idb=(m,k,v)=>new Promise((ok,no)=>{const r=indexedDB.open('irwanads',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onerror=()=>no(r.error);r.onsuccess=()=>{const t=r.result.transaction('kv',m),s=t.objectStore('kv'),q=m==='readonly'?s.get(k):s.put(v,k);t.oncomplete=()=>ok(q.result);t.onerror=()=>no(t.error)}});
+/* ---------- Supabase cloud storage ---------- */
+const SUPABASE_URL='https://xxtvfqzwxoipoezvinrk.supabase.co';
+const SUPABASE_KEY='sb_publishable_RsAHzrhHH8nM7qA01T07jQ_-pjWkwms';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let APP_ROLE=null,APP_USER=null;
+const mapOut=(k,r)=>k==='rows'?{record_key:kf(r),date_start:r.d,date_end:r.e||r.d,campaign:r.c||'',ad_set:r.s||'',ad_name:r.a||'',amount_spent:r.sp||0,impressions:r.im||0,reach:r.re||0,link_clicks:r.lc||0,video_plays_3s:r.p3||0,thruplays:r.tp||0,content_views:r.cv||0,messaging_conversations:r.rs||0,payload:r}:
+ k==='leads'?{entry_date:r.d,full_name:r.n,whatsapp:nph(r.w),source:r.s||'',pic:r.p||'',quality:r.q||'',conversation_notes:r.c||''}:{closing_date:r.d,full_name:r.n,whatsapp:nph(r.w),package_name:r.pk,room:r.rm||'',hijri_year:r.th||'',package_price:r.hg||0,discount:r.ds||0,total_amount:r.tt||0,pic:r.p||'',source:r.s||''};
+const mapIn=(k,r)=>k==='rows'?({...r.payload,d:r.date_start,e:r.date_end||r.date_start,c:r.campaign,s:r.ad_set,a:r.ad_name,sp:+r.amount_spent,im:+r.impressions,re:+r.reach,lc:+r.link_clicks,p3:+r.video_plays_3s,tp:+r.thruplays,cv:+r.content_views,rs:+r.messaging_conversations}):
+ k==='leads'?{d:r.entry_date,n:r.full_name,w:r.whatsapp,s:r.source,p:r.pic,q:r.quality,c:r.conversation_notes}:
+ {d:r.closing_date,n:r.full_name,w:r.whatsapp,pk:r.package_name,rm:r.room,th:r.hijri_year,hg:+r.package_price,ds:+r.discount,tt:+r.total_amount,p:r.pic,s:r.source};
+async function idb(mode,key,value){const table={rows:'meta_ads',leads:'leads',closing:'closing'}[key];if(!table)throw new Error('Tabel tidak dikenal: '+key);
+ if(mode==='readonly'){const {data,error}=await sb.from(table).select('*').limit(10000);if(error)throw error;return(data||[]).map(r=>mapIn(key,r))}
+ if(APP_ROLE!=='admin')throw new Error('Akses ditolak: hanya Admin yang dapat mengubah data.');
+ const {error:delErr}=await sb.from(table).delete().not('id','is',null);if(delErr)throw delErr;
+ if(value&&value.length){const payload=value.map(r=>mapOut(key,r));const {error}=await sb.from(table).insert(payload);if(error)throw error}
+ const {data,error}=await sb.from(table).select('*').limit(10000);if(error)throw error;return(data||[]).map(r=>mapIn(key,r));
+}
+function setAuthMessage(t){const el=document.getElementById('authmsg');if(el)el.textContent=t||''}
+function setViewerUI(){const viewer=APP_ROLE==='viewer';document.querySelectorAll('[data-a="pick"],[data-a="proc"],[data-a="wipe"],[data-a="pick2"],[data-a="proc2"],[data-a="add2"],[data-a="del2"],[data-a="wipe2"],#'+'fi,#fl2').forEach(el=>{if(viewer)el.remove()});document.querySelectorAll('.nv[data-v="upload"],.nv[data-v="leads-upload"],.nv[data-v="closing-upload"]').forEach(el=>{if(viewer)el.style.display='none'});}
+async function startApp(){const {data:{session}}=await sb.auth.getSession();if(!session){document.getElementById('authveil').style.display='flex';return}
+ APP_USER=session.user;const {data:role,error}=await sb.rpc('current_app_role');if(error||!role){await sb.auth.signOut();setAuthMessage('Akun Google ini belum terdaftar sebagai Admin atau Viewer.');document.getElementById('authveil').style.display='flex';return}
+ APP_ROLE=role;document.body.dataset.role=role;document.getElementById('authveil').style.display='none';document.getElementById('authuser').textContent=APP_USER.email||'';document.getElementById('rolechip').textContent=role.toUpperCase();setViewerUI();
+ try{rows=((await idb('readonly','rows'))||[]).map(r=>({...r,e:r.e||r.d}))}catch(e){alert('Gagal memuat Meta Ads: '+e.message);rows=[]}defaults();for(const t of['leads','closing']){try{DB2[t]=(await idb('readonly',t))||[]}catch(e){alert('Gagal memuat '+t+': '+e.message)}dfl2(t)}route();
+}
+document.getElementById('googleLogin').addEventListener('click',async()=>{setAuthMessage('Mengalihkan ke Google…');const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}});if(error)setAuthMessage(error.message)});
+document.getElementById('logoutBtn').addEventListener('click',async()=>{await sb.auth.signOut();location.reload()});
+sb.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){APP_ROLE=null;APP_USER=null;document.getElementById('authveil').style.display='flex'}});
 
 let rows=[],S={v:'dashboard',from:'',to:'',camp:'All',cmp:true,t:+localStorage.getItem('ia.t')||25000,mode:'merge',p:null,err:'',sort:{},g:'day',fn:'wa',tl:+localStorage.getItem('ia.tl')||3000,ftm:(()=>{try{return JSON.parse(localStorage.getItem('ia.ftm')||'{}')}catch(e){return{}}})()};
 const kf=r=>[r.d,r.e||r.d,r.c,r.s,r.a].join('|'),hasA=()=>rows.some(r=>r.a),hasS=()=>rows.some(r=>r.s),hasC=()=>rows.some(r=>r.c);
@@ -208,7 +239,7 @@ function qr(r){const mx=rows.reduce((a,x)=>x.e>a?x.e:a,'');if(!mx)return;
  if(r==='m0'){S.from=mx.slice(0,8)+'01';S.to=mx}
  else if(r==='m1'){const y=+mx.slice(0,4),m=+mx.slice(5,7);S.from=new Date(Date.UTC(y,m-2,1)).toISOString().slice(0,10);S.to=new Date(Date.UTC(y,m-1,0)).toISOString().slice(0,10)}
  else{S.to=mx;S.from=add(mx,-(+r-1))}}
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(act2(a,b))return;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(APP_ROLE!=='admin'&&['pick','proc','wipe','pick2','proc2','add2','del2','wipe2'].includes(a)){alert('Akses ditolak. Fitur ini hanya untuk Admin.');return}if(act2(a,b))return;
  if(a==='apply'){rf(1);render()}
  else if(a==='rg'){rf(0);qr(b.dataset.r);render()}
  else if(a==='gr'){rf(1);S.g=b.dataset.g;render()}
@@ -372,7 +403,7 @@ function cl2(t){const seen=new Set(),nr=[];DB2[t].forEach(r=>{const k=nph(r.w);i
 function render(){document.querySelectorAll('.nv').forEach(a=>a.classList.toggle('on',a.dataset.v===S.v));document.querySelectorAll('.gp').forEach(g=>{if(g.querySelector('.nv.on'))g.open=true});
  if(MV.includes(S.v))return renderMeta();
  const t=ct();$('#ds').innerHTML=`Leads: ${nf.format(DB2.leads.length)} baris<br>Closing: ${nf.format(DB2.closing.length)} baris`;
- $('#main').innerHTML=S.v.endsWith('upload')?up2(t):S.v.endsWith('chart')?(t==='leads'?grafL():grafC()):t==='leads'?dashL():dashC()}
+ $('#main').innerHTML=(APP_ROLE==='viewer'&&S.v.endsWith('upload')?'<div class="viewer-note">Mode Viewer: fitur upload dan perubahan data tidak tersedia.</div>':'')+(S.v.endsWith('upload')?up2(t):S.v.endsWith('chart')?(t==='leads'?grafL():grafC()):t==='leads'?dashL():dashC())}
 
 /* ---------- Export PDF (laporan infografis & detail, lewat dialog cetak > Simpan sebagai PDF) ---------- */
 function pdf(){let T,per,ins,b;
@@ -392,7 +423,7 @@ function pdf(){let T,per,ins,b;
  setTimeout(()=>{w.contentWindow.focus();w.contentWindow.print();setTimeout(()=>w.remove(),3000)},900)}
 const route=()=>{const v=location.hash.slice(1);S.v=['dashboard','upload','kreatif','campaign','leads','leads-upload','leads-chart','closing','closing-upload','closing-chart'].includes(v)?v:'dashboard';render()};
 addEventListener('hashchange',route);document.querySelectorAll('.gp').forEach(g=>g.addEventListener('toggle',()=>{if(g.open)document.querySelectorAll('.gp').forEach(o=>{if(o!==g)o.open=false})}));$('#dk').checked=document.documentElement.dataset.theme==='dark';
-(async()=>{try{rows=((await idb('readonly','rows'))||[]).map(r=>({...r,e:r.e||r.d}))}catch(e){rows=[]}defaults();for(const t of['leads','closing']){try{DB2[t]=(await idb('readonly',t))||[]}catch(e){}dfl2(t)}route()})();
+startApp().catch(e=>{setAuthMessage('Gagal memulai dashboard: '+e.message);document.getElementById('authveil').style.display='flex'});
 </script>
 </body>
 </html>
