@@ -19,9 +19,6 @@ main{flex:1;min-width:0;padding:32px 40px;display:flex;flex-direction:column;gap
 .pf{background:var(--t);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center}
 .av,.pha{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
 .pha{border:2px dashed var(--b);background:var(--card)}
-.phl{display:inline-flex;width:117px;height:32px;border:2px dashed var(--b);border-radius:8px;background:var(--t);color:var(--bd);font-size:10px;font-weight:700;align-items:center;justify-content:center}
-.ld{display:none}[data-theme=dark] .ld{display:block}[data-theme=dark] span.ld{display:inline-flex}[data-theme=dark] .ll{display:none}
-.pill{background:#fff;border-radius:8px;padding:4px 8px;width:auto;height:40px}
 .nv{display:block;padding:10px 12px;border-radius:10px;color:var(--mu);font-weight:500}
 .nv.on{background:var(--t);color:var(--bd);font-weight:700}
 .mu,.kl{color:var(--mu)}
@@ -66,7 +63,7 @@ textarea{font:inherit;color:var(--ink);padding:10px 12px;border:1px solid var(--
 body[data-role=viewer] [data-a=pick],body[data-role=viewer] [data-a=proc],body[data-role=viewer] [data-a=wipe],body[data-role=viewer] [data-a=pick2],body[data-role=viewer] [data-a=proc2],body[data-role=viewer] [data-a=add2],body[data-role=viewer] [data-a=del2],body[data-role=viewer] [data-a=wipe2],body[data-role=viewer] .nv[data-v=upload],body[data-role=viewer] .nv[data-v=leads-upload],body[data-role=viewer] .nv[data-v=closing-upload]{display:none!important} .authveil{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}.authbox{width:min(420px,100%);background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:28px;box-shadow:0 18px 60px #0002}.authbox h1{font-size:22px;margin:0 0 8px}.authbox p{color:var(--mu);line-height:1.6}.authbox .bt{width:100%;margin-top:12px}.authmsg{font-size:12px;color:var(--ofc);margin-top:12px}.rolechip{display:inline-block;border-radius:20px;padding:3px 8px;background:var(--t);color:var(--bd);font-size:10px;font-weight:700;margin-top:4px}.authuser{font-size:10px;color:var(--mu);overflow-wrap:anywhere;margin-top:4px}.viewer-note{padding:12px 14px;border-radius:10px;background:var(--t);color:var(--bd);margin-bottom:12px}
 /* ===== UI revisi: tipografi, ikon navigasi, profil, halaman login ===== */
 :root{--i-dash:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%273%27%20width%3D%277%27%20height%3D%279%27%20rx%3D%271%27%2F%3E%3Crect%20x%3D%2714%27%20y%3D%273%27%20width%3D%277%27%20height%3D%275%27%20rx%3D%271%27%2F%3E%3Crect%20x%3D%2714%27%20y%3D%2712%27%20width%3D%277%27%20height%3D%279%27%20rx%3D%271%27%2F%3E%3Crect%20x%3D%273%27%20y%3D%2716%27%20width%3D%277%27%20height%3D%275%27%20rx%3D%271%27%2F%3E%3C%2Fsvg%3E");--i-up:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%2016V4m0%200-4%204m4-4%204%204%27%2F%3E%3Cpath%20d%3D%27M4%2016v3a1%201%200%200%200%201%201h14a1%201%200%200%200%201-1v-3%27%2F%3E%3C%2Fsvg%3E");--i-img:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%273%27%20width%3D%2718%27%20height%3D%2718%27%20rx%3D%272%27%2F%3E%3Ccircle%20cx%3D%279%27%20cy%3D%279%27%20r%3D%271.5%27%2F%3E%3Cpath%20d%3D%27m21%2015-5-5L5%2021%27%2F%3E%3C%2Fsvg%3E");--i-mega:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2011v2a1%201%200%200%200%201%201h2l5%204V6L6%2010H4a1%201%200%200%200-1%201z%27%2F%3E%3Cpath%20d%3D%27M15.5%208.5a5%205%200%200%201%200%207%27%2F%3E%3Cpath%20d%3D%27M18.5%205.5a9%209%200%200%201%200%2013%27%2F%3E%3C%2Fsvg%3E");--i-chart:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%203v18h18%27%2F%3E%3Cpath%20d%3D%27M7%2015l4-4%203%203%205-6%27%2F%3E%3C%2Fsvg%3E");--i-out:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M9%2021H5a2%202%200%200%201-2-2V5a2%202%200%200%201%202-2h4%27%2F%3E%3Cpath%20d%3D%27m16%2017%205-5-5-5%27%2F%3E%3Cpath%20d%3D%27M21%2012H9%27%2F%3E%3C%2Fsvg%3E");--i-lock:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%274%27%20y%3D%2711%27%20width%3D%2716%27%20height%3D%2710%27%20rx%3D%272%27%2F%3E%3Cpath%20d%3D%27M8%2011V7a4%204%200%200%201%208%200v4%27%2F%3E%3C%2Fsvg%3E");}
-h1,h2,h3,.gp summary,.hd>b,.card>b:first-child,.ht,.authbox h1,.lgl h2{font-family:'Inter Tight','Inter',system-ui,sans-serif;letter-spacing:-.01em}
+h1,h2,h3,.gp summary,.hd>b,.card>b:first-child,.ht,.authbox h1{font-family:'Inter Tight','Inter',system-ui,sans-serif;letter-spacing:-.01em}
 .ico,.nv:before{content:"";display:inline-block;flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
 .nv{display:flex;align-items:center;gap:10px}
 .nv[data-v=dashboard],.nv[data-v=leads],.nv[data-v=closing]{--i:var(--i-dash)}
@@ -78,46 +75,36 @@ h1,h2,h3,.gp summary,.hd>b,.card>b:first-child,.ht,.authbox h1,.lgl h2{font-fami
 .rolechip{text-transform:capitalize;margin-top:6px}body[data-role=viewer] .rolechip{background:var(--ndb);color:var(--mu)}
 .pf #logoutBtn{flex-basis:100%;margin:0;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 #logoutBtn:before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:var(--i-out) center/contain no-repeat;mask:var(--i-out) center/contain no-repeat}
-.authveil{padding:0;align-items:stretch;justify-content:stretch;overflow:auto}
-.lg{display:grid;grid-template-columns:1.1fr 1fr;width:100%;min-height:100%}
-.lgl{position:relative;overflow:hidden;background:linear-gradient(145deg,#0866FF 0%,#0B4FD1 55%,#083A9C 100%);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
-.lgl:before,.lgl:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08)}
-.lgl:before{width:420px;height:420px;right:-140px;top:-120px}.lgl:after{width:300px;height:300px;left:-100px;bottom:-110px}
-.lgl>*{position:relative;z-index:1}
-.lgb{font-size:22px;font-weight:700;display:flex;align-items:center;gap:10px}.lgb i{width:30px;height:30px;border-radius:9px;background:#fff;display:inline-block;position:relative}.lgb i:after{content:"";position:absolute;left:8px;bottom:7px;width:14px;height:14px;background:linear-gradient(90deg,#0866FF 4px,transparent 4px,transparent 5px,#0866FF 5px,#0866FF 9px,transparent 9px,transparent 10px,#0866FF 10px);clip-path:polygon(0 70%,30% 70%,30% 40%,66% 40%,66% 0,100% 0,100% 100%,0 100%)}
-.lgl h2{font-size:36px;line-height:1.12;margin:0;font-weight:700;max-width:480px}
-.lgl p{margin:14px 0 0;font-size:15px;line-height:1.6;opacity:.92;max-width:440px}
-.lgf{display:flex;flex-direction:column;gap:12px;max-width:460px}
-.lgf div{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.4}
-.lgr{display:flex;align-items:center;justify-content:center;padding:32px;background:var(--bg)}
-.authbox{box-shadow:none;border:0;background:transparent;padding:0;width:min(380px,100%)}
-.authbox h1{font-size:28px;margin:0 0 8px;font-weight:700}
+/* ===== Revisi 2: layout konsisten, avatar, logo, login minimalis ===== */
+@media(min-width:901px){aside{width:264px}}
+main{width:100%;max-width:1480px;margin:0 auto}
+aside{gap:20px}
+.nv,.gp summary{font-size:13px;padding:9px 12px}.gp+.gp{margin-top:2px}
+.sw{padding-top:16px;border-top:1px solid var(--ln)}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px}.bt.sm{min-height:32px}
+input:not([type=checkbox]):not([type=radio]),select{min-height:40px}
+.pf{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:12px;padding:14px}.pft{display:flex;align-items:center;gap:12px;min-width:0}
+.avt{width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:var(--b);color:#fff;font-weight:700;font-size:15px;overflow:hidden}.avt img{width:100%;height:100%;object-fit:cover;display:block}
+.authuser{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}.pf #logoutBtn{width:100%;flex-basis:auto}
+.authveil{align-items:center;justify-content:center;padding:24px;overflow:auto;background:radial-gradient(circle at 20% 0%,var(--t),var(--bg) 60%)}
+.authbox{width:min(380px,100%);background:transparent;border:0;box-shadow:none;padding:0;display:flex;flex-direction:column;align-items:stretch;text-align:left}
 .lgk{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--bd);font-weight:600;margin-bottom:10px}
-.bt.gg{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--card);color:var(--ink);border:1px solid var(--ib);font-weight:600;padding:14px 20px;margin-top:22px}
-.bt.gg:hover{border-color:var(--b);box-shadow:0 6px 18px #0866ff22}
+.authbox h1{font-size:28px;font-weight:700;margin:0 0 8px}.authbox p{font-size:14px;line-height:1.6;color:var(--mu);margin:0}
+.bt.gg{width:100%;background:var(--card);color:var(--ink);border:1px solid var(--ib);font-weight:600;padding:14px 20px}.authbox .bt.gg{margin-top:22px}.bt.gg:hover{border-color:var(--b);box-shadow:0 6px 18px #0866ff22}
+.authmsg{margin-top:16px}.authmsg:empty{display:none}
 .lgn{display:flex;gap:10px;align-items:flex-start;margin-top:26px;padding:12px 14px;border-radius:12px;background:var(--t);color:var(--bd);font-size:12px;line-height:1.5}.lgn .ico{width:16px;height:16px;margin-top:1px}
-@media(max-width:860px){.lg{grid-template-columns:1fr}.lgl{padding:28px;gap:20px}.lgl h2{font-size:26px}.lgf{display:none}.lgr{padding:24px 20px}}
 </style>
 <script>
 try{document.documentElement.dataset.theme=localStorage.getItem('ia.theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}
-function phL(i){i.outerHTML='<span class="phl ll">LOGO 468×128</span>'}
-function phD(i){i.onerror=function(){i.outerHTML='<span class="phl ld">LOGO 468×128</span>'};i.src='assets/logo.png';i.className='ld pill'}
 function phA(i){i.outerHTML='<span class="pha"></span>'}
 </script>
 </head>
 <body>
-<div id="authveil" class="authveil"><div class="lg">
-<div class="lgl"><div class="lgb ht"><i></i>IrwanAds</div>
-<div><h2>Pantau iklan, leads, dan closing dalam satu dashboard.</h2><p>Admin mengelola data, sedangkan Viewer cukup membuka laporan, grafik, dan ekspor PDF.</p></div>
-<div class="lgf"><div><span class="ico" style="--i:var(--i-mega)"></span>Meta Ads: ranking kreatif, CPR, dan tren harian</div><div><span class="ico" style="--i:var(--i-dash)"></span>Leads Report X CS: kualitas leads per CS dan sumber</div><div><span class="ico" style="--i:var(--i-chart)"></span>Closing Log: omzet, paket, dan konversi</div></div></div>
-<div class="lgr"><div class="authbox"><div class="lgk">Selamat datang</div><h1>Masuk ke dashboard</h1><p>Gunakan akun Google yang sudah didaftarkan sebagai Admin atau Viewer.</p>
-<button class="bt gg" id="googleLogin"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Masuk dengan Google</button><div id="authmsg" class="authmsg" role="alert" aria-live="polite"></div>
-<div class="lgn"><span class="ico" style="--i:var(--i-lock)"></span><span>Akses dibatasi untuk akun terdaftar. Hubungi admin jika kamu belum memiliki akses.</span></div></div></div></div></div>
+<div id="authveil" class="authveil"><div class="authbox"><div class="lgk">Selamat Datang</div><h1>Masuk ke dashboard</h1><p>Gunakan akun Google yang sudah didaftarkan sebagai Admin atau Viewer.</p><button class="bt gg" id="googleLogin"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Masuk dengan Google</button><div id="authmsg" class="authmsg" role="alert" aria-live="polite"></div><div class="lgn"><span class="ico" style="--i:var(--i-lock)"></span><span>Akses dibatasi untuk akun terdaftar. Hubungi admin jika kamu belum memiliki akses.</span></div></div></div>
 
 <div class="app">
 <aside>
-<div><img class="ll" src="assets/logo.png" alt="IrwanAds" width="117" height="32" onerror="phL(this)"><img class="ld" src="assets/logo-dark.png" alt="IrwanAds" width="117" height="32" onerror="phD(this)"></div>
-<div class="pf"><img class="av" src="assets/foto-profil.jpg" alt="Foto profil" onerror="phA(this)"><div class="pfi"><div id="authuser" class="authuser"></div><div id="rolechip" class="rolechip"></div></div><button class="bt g sm" id="logoutBtn">Keluar</button></div>
+<div class="pf"><div class="pft"><span class="avt" id="avatar"></span><div class="pfi"><div id="authuser" class="authuser"></div><div id="rolechip" class="rolechip"></div></div></div><button class="bt g sm" id="logoutBtn">Keluar</button></div>
 <nav>
 <div class="kl" style="padding:0 12px 8px">Menu</div>
 <details class="gp" name="nav" open><summary>Meta Ads</summary><a class="nv" data-v="dashboard" href="#dashboard">Dashboard</a><a class="nv" data-v="upload" href="#upload">Upload Data</a><a class="nv" data-v="kreatif" href="#kreatif">Kreatif</a><a class="nv" data-v="campaign" href="#campaign">Campaign</a></details>
@@ -133,6 +120,8 @@ function phA(i){i.outerHTML='<span class="pha"></span>'}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $=s=>document.querySelector(s),p2=n=>String(n).padStart(2,'0');
+function setAvatar(u){const el=document.getElementById('avatar'),a=document.getElementById('authuser');if(a)a.title=(u&&u.email)||'';if(!el)return;const m=(u&&u.user_metadata)||{},url=m.avatar_url||m.picture;el.textContent=((u&&u.email)||'?')[0].toUpperCase();if(!url)return;const im=new Image();im.referrerPolicy='no-referrer';im.alt='Foto profil';im.onload=()=>{el.textContent='';el.appendChild(im)};im.src=url}
+
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nf=new Intl.NumberFormat('id-ID',{maximumFractionDigits:0});
 const rp=v=>'Rp'+nf.format(Math.round(v)),pc=(v,d=2)=>(v*100).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
@@ -167,7 +156,7 @@ function setAuthMessage(t){const el=document.getElementById('authmsg');if(el)el.
 function setViewerUI(){const viewer=APP_ROLE==='viewer';document.querySelectorAll('[data-a="pick"],[data-a="proc"],[data-a="wipe"],[data-a="pick2"],[data-a="proc2"],[data-a="add2"],[data-a="del2"],[data-a="wipe2"],#'+'fi,#fl2').forEach(el=>{if(viewer)el.remove()});document.querySelectorAll('.nv[data-v="upload"],.nv[data-v="leads-upload"],.nv[data-v="closing-upload"]').forEach(el=>{if(viewer)el.style.display='none'});}
 async function startApp(){const {data:{session}}=await sb.auth.getSession();if(!session){document.getElementById('authveil').style.display='flex';return}
  APP_USER=session.user;const {data:role,error}=await sb.rpc('current_app_role');if(error||!role){await sb.auth.signOut();setAuthMessage('Akun Google ini belum terdaftar sebagai Admin atau Viewer.');document.getElementById('authveil').style.display='flex';return}
- APP_ROLE=role;document.body.dataset.role=role;document.getElementById('authveil').style.display='none';document.getElementById('authuser').textContent=APP_USER.email||'';document.getElementById('rolechip').textContent=role.toUpperCase();setViewerUI();
+ APP_ROLE=role;document.body.dataset.role=role;document.getElementById('authveil').style.display='none';document.getElementById('authuser').textContent=APP_USER.email||'';setAvatar(APP_USER);document.getElementById('rolechip').textContent=role.toUpperCase();setViewerUI();
  try{rows=((await idb('readonly','rows'))||[]).map(r=>({...r,e:r.e||r.d}))}catch(e){alert('Gagal memuat Meta Ads: '+e.message);rows=[]}defaults();for(const t of['leads','closing']){try{DB2[t]=(await idb('readonly',t))||[]}catch(e){alert('Gagal memuat '+t+': '+e.message)}dfl2(t)}route();
 }
 document.getElementById('googleLogin').addEventListener('click',async()=>{setAuthMessage('Mengalihkan ke Google…');const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:'https://irwansaputra.my.id/irwanads/'}});if(error)setAuthMessage(error.message)});
@@ -458,9 +447,9 @@ function pdf(){let T,per,ins,b;
   b='<div class="stk">'+h+'</div>';T='Laporan Meta Ads';per=dly(S.from)+' – '+dly(S.to);
   ins=`${per}: spend ${rp(s.sp)} menghasilkan ${nf.format(s.rs)} hasil dengan CPR rata-rata ${s.rs?rp(m.cpr):'–'} (target ${rp(S.fn==='lp'?S.tl:S.t)}). CTR ${pc(m.ctr)}${s.p3?`, hook rate ${pc(m.hook)}`:''}. Status ${hasA()?'kreatif':'campaign'}: ${['Scale','Pertahankan','Perbaiki','Matikan','Belum cukup data'].filter(k=>cn2[k]).map(k=>cn2[k]+' '+k).join(', ')||'–'}.`}
  else{alert('Buka halaman Dashboard (yang sudah berisi data) untuk mengekspor PDF.');return}
- const css=document.querySelector('style').textContent,logo=new URL('assets/logo.png',location.href).href,tgl=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+ const css=document.querySelector('style').textContent,tgl=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
  const doc=`<!doctype html><html lang="id" data-theme="light"><head><meta charset="utf-8"><title>${T} - IrwanAds</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet"><style>${css}
-@page{size:A4;margin:10mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff;font-size:11px}.rp,.stk{display:flex;flex-direction:column;gap:14px}.rh{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #0866FF;padding-bottom:12px}.rt{background:#E7F0FF;border-radius:14px;padding:16px 18px;line-height:1.6;color:#14142B}.g5{grid-template-columns:repeat(3,1fr)!important}.kv{font-size:20px}.card,tr{break-inside:avoid}th,td{padding:8px 10px}.hb{grid-template-columns:120px 1fr 80px}.ft{color:#5B6078;font-size:10px;text-align:center;margin-top:8px}</style></head><body><div class="rp"><div class="rh"><img src="${logo}" height="32" alt="IrwanAds" onerror="this.outerHTML='<b style=&quot;font-size:18px&quot;>IrwanAds</b>'"><div style="text-align:right"><div class="ht" style="font-size:18px;font-weight:700">${T}</div><div class="mu">${per} · dibuat ${tgl}</div></div></div><div class="rt"><b>Ringkasan</b><br>${ins}</div>${b}<div class="ft">Dibuat dengan IrwanAds · data dari file yang diupload</div></div></body></html>`;
+@page{size:A4;margin:10mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff;font-size:11px}.rp,.stk{display:flex;flex-direction:column;gap:14px}.rh{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #0866FF;padding-bottom:12px}.rt{background:#E7F0FF;border-radius:14px;padding:16px 18px;line-height:1.6;color:#14142B}.g5{grid-template-columns:repeat(3,1fr)!important}.kv{font-size:20px}.card,tr{break-inside:avoid}th,td{padding:8px 10px}.hb{grid-template-columns:120px 1fr 80px}.ft{color:#5B6078;font-size:10px;text-align:center;margin-top:8px}</style></head><body><div class="rp"><div class="rh"><div><div class="ht" style="font-size:18px;font-weight:700">${T}</div><div class="mu">${per} · dibuat ${tgl}</div></div></div><div class="rt"><b>Ringkasan</b><br>${ins}</div>${b}<div class="ft">Dibuat dengan IrwanAds · data dari file yang diupload</div></div></body></html>`;
  const w=document.createElement('iframe');w.style.cssText='position:fixed;width:0;height:0;border:0;right:0;bottom:0';document.body.appendChild(w);const dc=w.contentDocument;dc.open();dc.write(doc);dc.close();
  setTimeout(()=>{w.contentWindow.focus();w.contentWindow.print();setTimeout(()=>w.remove(),3000)},900)}
 const route=()=>{const v=location.hash.slice(1);S.v=['dashboard','upload','kreatif','campaign','leads','leads-upload','leads-chart','closing','closing-upload','closing-chart'].includes(v)?v:'dashboard';render()};
