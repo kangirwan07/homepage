@@ -206,7 +206,7 @@ const SUPABASE_KEY='sb_publishable_RsAHzrhHH8nM7qA01T07jQ_-pjWkwms';
 const sb=window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
 let APP_ROLE=null,APP_USER=null,BOOTING_UID=null;
 const mapOut=(k,r)=>k==='rows'?{record_key:kf(r),date_start:r.d,date_end:r.e||r.d,campaign:r.c||'',ad_set:r.s||'',ad_name:r.a||'',amount_spent:r.sp||0,impressions:r.im||0,reach:r.re||0,link_clicks:r.lc||0,video_plays_3s:r.p3||0,thruplays:r.tp||0,content_views:r.cv||0,messaging_conversations:r.rs||0,payload:r}:
- k==='leads'?{entry_date:r.d,full_name:r.n,whatsapp:nph(r.w),source:r.s||'',pic:r.p||'',quality:r.q||'',conversation_notes:r.c||''}:{closing_date:r.d,full_name:r.n,whatsapp:nph(r.w),package_name:r.pk,room:r.rm||'',hijri_year:r.th||'',package_price:r.hg||0,discount:r.ds||0,total_amount:r.tt||0,pic:r.p||'',source:r.s||''};
+ k==='leads'?{entry_date:r.d,full_name:String(r.n||'').trim(),whatsapp:nph(r.w),source:r.s||'',pic:r.p||'',quality:r.q||'',conversation_notes:r.c||''}:{closing_date:r.d,full_name:String(r.n||'').trim(),whatsapp:nph(r.w),package_name:String(r.pk||'').trim(),room:r.rm||'',hijri_year:r.th||'',package_price:r.hg||0,discount:r.ds||0,total_amount:r.tt||0,pic:r.p||'',source:r.s||''};
 const mapIn=(k,r)=>k==='rows'?({...r.payload,d:r.date_start,e:r.date_end||r.date_start,c:r.campaign,s:r.ad_set,a:r.ad_name,sp:+r.amount_spent,im:+r.impressions,re:+r.reach,lc:+r.link_clicks,p3:+r.video_plays_3s,tp:+r.thruplays,cv:+r.content_views,rs:+r.messaging_conversations}):
  k==='leads'?{d:r.entry_date,n:r.full_name,w:r.whatsapp,s:r.source,p:r.pic,q:r.quality,c:r.conversation_notes}:
  {d:r.closing_date,n:r.full_name,w:r.whatsapp,pk:r.package_name,rm:r.room,th:r.hijri_year,hg:+r.package_price,ds:+r.discount,tt:+r.total_amount,p:r.pic,s:r.source};
@@ -399,7 +399,7 @@ async function pr2(t){const u=U2[t],p=u.p;if(!p)return;if(u.mode==='replace'&&!(
  let nr,res;const srt=a=>a.sort((x,y)=>x.d.localeCompare(y.d));
  if(t==='leads'){const mg=u.mode==='merge',ex=new Set(mg?DB2[t].map(r=>k2(t,r)):[]),ad=[],dpd=[];p.m.forEach((o,k)=>{if(ex.has(k))dpd.push(o);else ad.push(o)});nr=srt([...(mg?DB2[t]:[]),...ad]);res={t,added:ad.length,dupFile:p.df,dupDb:dpd}}
  else{const m=new Map();if(u.mode==='merge')DB2[t].forEach(r=>m.set(k2(t,r),r));p.m.forEach((o,k)=>m.set(k,o));nr=srt([...m.values()]);res={t,added:p.n,upd:p.u}}
- try{await idb('readwrite',t,nr);const c=await idb('readonly',t);if(!c||c.length!==nr.length)throw new Error('verifikasi jumlah baris gagal')}catch(e){u.err='Gagal menyimpan ke Supabase: '+e.message;render();return}
+ try{await idb('readwrite',t,nr);const c=await idb('readonly',t);if(!c||c.length!==nr.length)throw new Error('verifikasi jumlah baris gagal')}catch(e){const hint=/affect row a second time/i.test(e.message)?' — Jalankan migrasi SQL constraint & RPC sync_dashboard_data di Supabase SQL Editor terlebih dahulu.':'';u.err='Gagal menyimpan ke Supabase: '+e.message+hint;render();return}
  DB2[t]=nr;u.p=null;u.err='';u.res=res;dfl2(t);render()}
 async function ad2(t){const sc=SCH[t],o=mk2(t,k=>$('#m_'+k).value),miss=sc.req.filter(k=>!o[k]||(k==='w'&&!nph(o.w)));
  if(miss.length){uiMsg('Lengkapi: '+miss.map(k=>sc.f.find(f=>f[0]===k)[1]).join(', '),'Data Belum Lengkap');return}
