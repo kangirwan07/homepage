@@ -215,7 +215,14 @@ async function idb(mode,key,value){const table={rows:'meta_ads',leads:'leads',cl
  if(APP_ROLE!=='admin')throw new Error('Akses ditolak: hanya Admin yang dapat mengubah data.');
  const payload=(value||[]).map(r=>mapOut(key,r));
  const {error:syncErr}=await sb.rpc('sync_dashboard_data',{p_table:table,p_rows:payload});
- if(syncErr)throw syncErr;
+ if(syncErr){
+  if(!payload.length&&/DELETE requires a WHERE clause/i.test(syncErr.message)){
+   const {error:delErr}=await sb.from(table).delete().not('id','is',null);
+   if(!delErr)return[];
+   throw new Error('DELETE requires a WHERE clause — perbarui fungsi sync_dashboard_data di Supabase SQL Editor (tambahkan WHERE id IS NOT NULL).');
+  }
+  throw syncErr;
+ }
  const {data,error}=await sb.from(table).select('*').limit(10000);if(error)throw error;return(data||[]).map(r=>mapIn(key,r));
 }
 function setAuthMessage(t){const el=document.getElementById('authmsg');if(el)el.textContent=t||''}
