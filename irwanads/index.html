@@ -60,7 +60,7 @@ textarea{font:inherit;color:var(--ink);padding:8px 10px;border:1px solid var(--i
 @media(max-width:900px){.app{flex-direction:column}aside{width:auto;height:auto;position:static}main{padding:16px}.g5{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}.cl{grid-template-columns:1fr 1fr}}
 
 /* Auth & role controls */
-body[data-role=viewer] [data-a=pick],body[data-role=viewer] [data-a=proc],body[data-role=viewer] [data-a=wipe],body[data-role=viewer] [data-a=pick2],body[data-role=viewer] [data-a=proc2],body[data-role=viewer] [data-a=add2],body[data-role=viewer] [data-a=del2],body[data-role=viewer] [data-a=csvmeta],body[data-role=viewer] [data-a=wipe2],body[data-role=viewer] .nv[data-v=upload],body[data-role=viewer] .nv[data-v=leads-upload],body[data-role=viewer] .nv[data-v=closing-upload]{display:none!important}
+body[data-role=viewer] [data-a=pick],body[data-role=viewer] [data-a=proc],body[data-role=viewer] [data-a=wipe],body[data-role=viewer] [data-a=pick2],body[data-role=viewer] [data-a=proc2],body[data-role=viewer] [data-a=add2],body[data-role=viewer] [data-a=edit2],body[data-role=viewer] [data-a=del2],body[data-role=viewer] [data-a=csvmeta],body[data-role=viewer] [data-a=wipe2],body[data-role=viewer] .nv[data-v=upload],body[data-role=viewer] .nv[data-v=leads-upload],body[data-role=viewer] .nv[data-v=closing-upload]{display:none!important}
 .authveil{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
 .authbox{width:min(420px,100%);background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:28px;box-shadow:0 18px 60px #0002}
 .authbox h1{font-size:22px;margin:0 0 8px}.authbox p{color:var(--mu);line-height:1.6}.authbox .bt{width:100%;margin-top:12px}
@@ -148,9 +148,9 @@ tr[data-a=sel]{cursor:pointer}tr[data-a=sel]:hover td{background:var(--row)}
 .fchip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:var(--t);color:var(--bd);font-size:11px;font-weight:600}
 .uimodal{position:fixed;inset:0;z-index:10001;background:rgba(14,16,23,.55);display:none;align-items:center;justify-content:center;padding:20px}
 .uibox{width:min(400px,100%);background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:22px;box-shadow:0 20px 60px #0004;display:flex;flex-direction:column;gap:14px}
+.uibox.wide{width:min(640px,100%);max-height:90vh;overflow:auto}
 .uibox b{font-size:16px;font-family:'Inter Tight','Inter',system-ui,sans-serif}.uibox p{margin:0;color:var(--mu);line-height:1.6;white-space:pre-line}
 .uiact{display:flex;justify-content:flex-end;gap:8px}
-@media(max-width:1100px){.gr>.c4{grid-column:span 6}.gr>.c8,.gr>.c4.w2{grid-column:span 12}}
 @media(max-width:900px){.hc4{--hc:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.gr>*{grid-column:span 12!important}.dvr{grid-template-columns:minmax(84px,34%) 1fr 62px}}
 @media(max-width:480px){.hc4{--hc:1fr}}
@@ -163,32 +163,33 @@ function phA(i){i.outerHTML='<span class="pha"></span>'}
 <body>
 <div id="authveil" class="authveil"><div class="authbox"><div class="lgk">Selamat Datang</div><h1>Masuk ke dashboard</h1><p>Gunakan akun Google yang sudah didaftarkan sebagai Admin atau Viewer.</p><button class="bt gg" id="googleLogin"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Masuk dengan Google</button><div id="authmsg" class="authmsg" role="alert" aria-live="polite"></div><div class="lgn"><span class="ico" style="--i:var(--i-lock)"></span><span>Akses dibatasi untuk akun terdaftar. Hubungi admin jika kamu belum memiliki akses.</span></div></div></div>
 
-<div id="uimodal" class="uimodal" role="dialog" aria-modal="true"><div class="uibox"><b id="uititle">Informasi</b><p id="uitext"></p><div class="uiact" id="uiact"></div></div></div>
+<div id="uimodal" class="uimodal" role="dialog" aria-modal="true"><div class="uibox"><b id="uititle">Informasi</b><p id="uitext"></p><div id="uibody"></div><div class="uiact" id="uiact"></div></div></div>
 
 <div class="app">
 <aside>
 <div class="pf"><div class="pft"><span class="avt" id="avatar"></span><div class="pfi"><div id="authuser" class="authuser"></div><div id="rolechip" class="rolechip"></div></div></div><button class="bt g sm" id="logoutBtn">Keluar</button></div>
-<nav>
-<div class="kl" style="padding:0 10px 6px">Menu</div>
-<div class="gp open"><button class="gps" type="button" aria-expanded="true">Meta Ads<span class="pm" aria-hidden="true"></span></button><div class="gpb"><div class="gpi"><a class="nv" data-v="dashboard" href="#dashboard">Dashboard</a><a class="nv" data-v="upload" href="#upload">Upload Data</a><a class="nv" data-v="kreatif" href="#kreatif">Kreatif</a><a class="nv" data-v="campaign" href="#campaign">Campaign</a><a class="nv" data-v="grafik" href="#grafik">Grafik</a></div></div></div>
-<div class="gp"><button class="gps" type="button" aria-expanded="false">Leads Report<span class="pm" aria-hidden="true"></span></button><div class="gpb"><div class="gpi"><a class="nv" data-v="leads" href="#leads">Dashboard</a><a class="nv" data-v="leads-upload" href="#leads-upload">Upload Data</a><a class="nv" data-v="leads-chart" href="#leads-chart">Grafik</a></div></div></div>
-<div class="gp"><button class="gps" type="button" aria-expanded="false">Closing Log<span class="pm" aria-hidden="true"></span></button><div class="gpb"><div class="gpi"><a class="nv" data-v="closing" href="#closing">Dashboard</a><a class="nv" data-v="closing-upload" href="#closing-upload">Upload Data</a><a class="nv" data-v="closing-chart" href="#closing-chart">Grafik</a></div></div></div>
-</nav>
-<label class="sw" style="margin-top:auto"><span>Mode gelap</span><input type="checkbox" id="dk" role="switch"><i></i></label>
-<div id="ds" class="mu" style="font-size:11px;line-height:1.7"></div>
-</aside>
-<main id="main"></main>
-</div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const $=s=>document.querySelector(s),p2=n=>String(n).padStart(2,'0');
-const lsGet=(k,d='')=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}};
-const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
-function setAvatar(u){const el=document.getElementById('avatar'),a=document.getElementById('authuser');if(a)a.title=(u&&u.email)||'';if(!el)return;const m=(u&&u.user_metadata)||{},url=m.avatar_url||m.picture;el.textContent=((u&&u.email)||'?')[0].toUpperCase();if(!url)return;const im=new Image();im.referrerPolicy='no-referrer';im.alt='Foto profil';im.onload=()=>{el.textContent='';el.appendChild(im)};im.src=url}
-
-function uiMsg(msg,title='Informasi'){return new Promise(res=>{const m=$('#uimodal');$('#uititle').textContent=title;$('#uitext').textContent=msg;$('#uiact').innerHTML='<button class="bt sm" id="uiok">Tutup</button>';m.style.display='flex';$('#uiok').focus();$('#uiok').onclick=()=>{m.style.display='none';res(true)}})}
-function uiConfirm(msg,title='Konfirmasi',danger=false){return new Promise(res=>{const m=$('#uimodal');$('#uititle').textContent=title;$('#uitext').textContent=msg;$('#uiact').innerHTML=`<button class="bt g sm" id="uino">Batal</button><button class="bt ${danger?'r':''} sm" id="uiyes">Lanjutkan</button>`;m.style.display='flex';$('#uino').focus();$('#uino').onclick=()=>{m.style.display='none';res(false)};$('#uiyes').onclick=()=>{m.style.display='none';res(true)}})}
+function uiMsg(msg,title='Informasi'){return new Promise(res=>{const m=$('#uimodal');m.querySelector('.uibox').classList.remove('wide');$('#uititle').textContent=title;$('#uitext').textContent=msg;$('#uibody').innerHTML='';$('#uiact').innerHTML='<button class="bt sm" id="uiok">Tutup</button>';m.style.display='flex';$('#uiok').focus();$('#uiok').onclick=()=>{m.style.display='none';res(true)}})}
+function uiConfirm(msg,title='Konfirmasi',danger=false){return new Promise(res=>{const m=$('#uimodal');m.querySelector('.uibox').classList.remove('wide');$('#uititle').textContent=title;$('#uitext').textContent=msg;$('#uibody').innerHTML='';$('#uiact').innerHTML=`<button class="bt g sm" id="uino">Batal</button><button class="bt ${danger?'r':''} sm" id="uiyes">Lanjutkan</button>`;m.style.display='flex';$('#uino').focus();$('#uino').onclick=()=>{m.style.display='none';res(false)};$('#uiyes').onclick=()=>{m.style.display='none';res(true)}})}
+function openEditClosing(key){if(APP_ROLE!=='admin')return;const idx=DB2.closing.findIndex(r=>k2('closing',r)===key);if(idx<0)return;const row=DB2.closing[idx],sc=SCH.closing,m=$('#uimodal');
+ m.querySelector('.uibox').classList.add('wide');$('#uititle').textContent='Edit Data Closing Log';$('#uitext').textContent='';
+ $('#uibody').innerHTML=`<div class="fgrid" style="margin-top:0">${sc.f.map(([k,l,ty,,o])=>{const val=row[k]==null?'':row[k];
+  if(ty==='sel'){const opts=[...new Set([...o,...(val?[String(val)]:[])])];return`<label class="fl">${l}${sc.req.includes(k)?' *':''}<select id="ed_${k}"><option value="">Pilih…</option>${opts.map(x=>`<option ${String(x)===String(val)?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`}
+  return`<label class="fl">${l}${sc.req.includes(k)?' *':''}<input id="ed_${k}" type="${ty==='num'?'number':ty==='date'?'date':ty==='tel'?'tel':'text'}" value="${esc(val)}"></label>`}).join('')}</div><div id="ed_err" style="color:var(--ofc);font-size:12px;margin-top:8px"></div>`;
+ $('#uiact').innerHTML='<button class="bt g sm" id="ed_no">Batal</button><button class="bt sm" id="ed_sv">Simpan Perubahan</button>';
+ const syncTot=()=>{const hg=num($('#ed_hg').value),ds=num($('#ed_ds').value);$('#ed_tt').value=Math.max(hg-ds,0)};
+ $('#ed_hg').addEventListener('input',syncTot);$('#ed_ds').addEventListener('input',syncTot);
+ m.style.display='flex';$('#ed_pk').focus();
+ const close=()=>{m.style.display='none';m.querySelector('.uibox').classList.remove('wide');$('#uibody').innerHTML=''};
+ $('#ed_no').onclick=close;
+ $('#ed_sv').onclick=async()=>{const o=mk2('closing',k=>$('#ed_'+k).value),miss=sc.req.filter(k=>!o[k]||(k==='w'&&!nph(o.w)));
+  if(miss.length){$('#ed_err').textContent='Lengkapi: '+miss.map(k=>sc.f.find(f=>f[0]===k)[1]).join(', ');return}
+  const nk=k2('closing',o),dup=DB2.closing.findIndex((r,i)=>i!==idx&&k2('closing',r)===nk);
+  if(dup>-1){$('#ed_err').textContent='Data dengan No. WhatsApp, Nama Lengkap, Tanggal Closing, dan Paket yang sama sudah ada.';return}
+  const btn=$('#ed_sv');btn.disabled=true;btn.textContent='Menyimpan…';
+  const next=DB2.closing.map((r,i)=>i===idx?o:r).sort((a,b)=>a.d.localeCompare(b.d));
+  try{await idb('readwrite','closing',next);DB2.closing=next;close();render()}catch(e){btn.disabled=false;btn.textContent='Simpan Perubahan';$('#ed_err').textContent='Gagal menyimpan ke Supabase: '+e.message}
+ };
+}
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nf=new Intl.NumberFormat('id-ID',{maximumFractionDigits:0});
@@ -227,7 +228,7 @@ async function idb(mode,key,value){const table={rows:'meta_ads',leads:'leads',cl
 }
 function setAuthMessage(t){const el=document.getElementById('authmsg');if(el)el.textContent=t||''}
 function readAuthUrlError(){const q1=new URLSearchParams(location.search),q2=new URLSearchParams(location.hash.replace(/^#/,'')),err=q1.get('error_description')||q2.get('error_description')||q1.get('error')||q2.get('error');if(err){try{history.replaceState(null,'',location.pathname)}catch(e){}return decodeURIComponent(err.replace(/\+/g,' '))}return''}
-function setViewerUI(){const viewer=APP_ROLE==='viewer';document.querySelectorAll('[data-a="pick"],[data-a="proc"],[data-a="wipe"],[data-a="pick2"],[data-a="proc2"],[data-a="add2"],[data-a="del2"],[data-a="wipe2"],#'+'fi,#fl2').forEach(el=>{if(viewer)el.remove()});document.querySelectorAll('.nv[data-v="upload"],.nv[data-v="leads-upload"],.nv[data-v="closing-upload"]').forEach(el=>{if(viewer)el.style.display='none'});}
+function setViewerUI(){const viewer=APP_ROLE==='viewer';document.querySelectorAll('[data-a="pick"],[data-a="proc"],[data-a="wipe"],[data-a="pick2"],[data-a="proc2"],[data-a="add2"],[data-a="edit2"],[data-a="del2"],[data-a="wipe2"],#'+'fi,#fl2').forEach(el=>{if(viewer)el.remove()});document.querySelectorAll('.nv[data-v="upload"],.nv[data-v="leads-upload"],.nv[data-v="closing-upload"]').forEach(el=>{if(viewer)el.style.display='none'});}
 async function bootSession(session){if(!session||!session.user)return;if(BOOTING_UID===session.user.id)return;BOOTING_UID=session.user.id;APP_USER=session.user;setAuthMessage('Memverifikasi akses akun…');
  if(location.search.includes('code=')||location.hash.includes('access_token=')){try{history.replaceState(null,'',location.pathname)}catch(e){}}
  const {data:role,error}=await sb.rpc('current_app_role');
@@ -362,7 +363,7 @@ function qr(r){const mx=rows.reduce((a,x)=>x.e>a?x.e:a,'');if(!mx)return;
  if(r==='m0'){S.from=mx.slice(0,8)+'01';S.to=mx}
  else if(r==='m1'){const y=+mx.slice(0,4),m=+mx.slice(5,7);S.from=new Date(Date.UTC(y,m-2,1)).toISOString().slice(0,10);S.to=new Date(Date.UTC(y,m-1,0)).toISOString().slice(0,10)}
  else{S.to=mx;S.from=add(mx,-(+r-1))}}
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(APP_ROLE!=='admin'&&['pick','proc','wipe','pick2','proc2','add2','del2','wipe2'].includes(a)){uiMsg('Akses ditolak. Fitur ini hanya untuk Admin.','Akses Dibatasi');return}if(await act2(a,b))return;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(APP_ROLE!=='admin'&&['pick','proc','wipe','pick2','proc2','add2','edit2','del2','wipe2'].includes(a)){uiMsg('Akses ditolak. Fitur ini hanya untuk Admin.','Akses Dibatasi');return}if(await act2(a,b))return;
  if(a==='apply'){rf(1);S.sel='';render()}
  else if(a==='rg'){rf(0);qr(b.dataset.r);S.sel='';render()}
  else if(a==='gr'){rf(1);S.g=b.dataset.g;render()}
@@ -421,6 +422,7 @@ function qr2(t,r){const d=DB2[t].map(x=>x.d).sort(),mx=d[d.length-1],F=F2[t];if(
 async function act2(a,b){const t=ct();
  if(a==='pdf')pdf();else if(a==='gl'){S.gl=b.dataset.l;S.sel='';render()}else if(a==='leg'){const q=b.dataset.k;S.hid[q]=!S.hid[q];render()}else if(a==='sel'){S.sel=S.sel===b.dataset.k?'':b.dataset.k;render()}else if(a==='csvmeta')csvMeta();else if(a==='apply2'){rf2(t);render()}else if(a==='reset2'){dfl2(t);render()}else if(a==='rg2'){rf2(t,0);qr2(t,b.dataset.r);render()}
  else if(a==='dup2')au2(t);else if(a==='cln2')await cl2(t);else if(a==='tpl')tpl(t);else if(a==='pick2')$('#fl2').click();else if(a==='proc2')await pr2(t);else if(a==='cancel2'){U2[t].p=null;U2[t].err='';render()}else if(a==='add2')await ad2(t);
+ else if(a==='edit2'){if(t==='closing')openEditClosing(b.dataset.k)}
  else if(a==='del2'){if(await uiConfirm('Hapus data ini?','Hapus Baris',true)){const next=DB2[t].filter(r=>k2(t,r)!==b.dataset.k);idb('readwrite',t,next).then(()=>{DB2[t]=next;render()}).catch(e=>uiMsg('Gagal menghapus data di Supabase: '+e.message,'Kesalahan'))}}
  else if(a==='wipe2'){if(await uiConfirm('Hapus SEMUA data '+SCH[t].t+' di database Supabase?','Hapus Semua Data',true)){idb('readwrite',t,[]).then(()=>{DB2[t]=[];dfl2(t);render()}).catch(e=>uiMsg('Gagal menghapus data di Supabase: '+e.message,'Kesalahan'))}}
  else return false;return true}
@@ -431,8 +433,8 @@ document.addEventListener('drop',e=>{if(e.target.closest('#dz2')){e.preventDefau
 /* ---------- komponen tampilan ---------- */
 const head2=(t,c,pd,x)=>`<div><div class="mu" style="font-size:12px;margin-bottom:4px">IrwanAds / ${c}</div><div class="hd"><h1>${t}</h1><span style="display:flex;gap:8px;flex-wrap:wrap">${x||''}${pd?'<button class="bt sm" data-a="pdf">Export PDF</button>':''}</span></div></div>`;
 const form2=t=>`<div class="fgrid">${SCH[t].f.map(([k,l,ty,,o])=>{const c=ty==='sel'?`<select id="m_${k}"><option value="">Pilih…</option>${o.map(x=>`<option>${esc(x)}</option>`).join('')}</select>`:ty==='area'?`<textarea id="m_${k}" rows="3"></textarea>`:`<input id="m_${k}" type="${ty==='num'?'number':ty==='date'?'date':ty==='tel'?'tel':'text'}" ${ty==='date'?`value="${td()}"`:''}>`;return`<label class="fl ${ty==='area'?'w2':''}">${l}${SCH[t].req.includes(k)?' *':''}${c}</label>`}).join('')}</div><div style="margin-top:10px"><button class="bt" data-a="add2">Simpan data</button></div>`;
-function rtab(t,L,lim,ro){const sc=SCH[t];if(!L.length)return'';const v=[...L].sort((x,y)=>y.d.localeCompare(x.d)).slice(0,lim);
- return`<div class="card" style="padding:6px 6px 0"><div class="hd" style="padding:10px 12px"><b style="font-size:15px">${ro?'Daftar':'Data'} ${sc.t}</b><span class="mu">${L.length>lim?lim+' terbaru dari ':''}${nf.format(L.length)} baris</span></div><div class="tw"><table class="lt"><tr>${sc.f.map(f=>`<th style="cursor:default">${f[1]}</th>`).join('')}${ro?'':'<th></th>'}</tr>${v.map(r=>`<tr>${sc.f.map(([k,,ty])=>`<td>${ty==='num'?rp(r[k]):ty==='date'?dly(r[k]):esc(r[k]||'–')}</td>`).join('')}${ro?'':`<td><button class="bt r sm" data-a="del2" data-k="${esc(k2(t,r))}">Hapus</button></td>`}</tr>`).join('')}</table></div></div>`}
+function rtab(t,L,lim,ro){const sc=SCH[t];if(!L.length)return'';const v=[...L].sort((x,y)=>y.d.localeCompare(x.d)).slice(0,lim),canAct=APP_ROLE==='admin'&&(!ro||t==='closing'),canEdit=canAct&&t==='closing';
+ return`<div class="card" style="padding:6px 6px 0"><div class="hd" style="padding:10px 12px"><b style="font-size:15px">${ro?'Daftar':'Data'} ${sc.t}</b><span class="mu">${L.length>lim?lim+' terbaru dari ':''}${nf.format(L.length)} baris</span></div><div class="tw"><table class="lt"><tr>${sc.f.map(f=>`<th style="cursor:default">${f[1]}</th>`).join('')}${canAct?'<th></th>':''}</tr>${v.map(r=>`<tr>${sc.f.map(([k,,ty])=>`<td>${ty==='num'?rp(r[k]):ty==='date'?dly(r[k]):esc(r[k]||'–')}</td>`).join('')}${canAct?`<td style="white-space:nowrap"><div style="display:inline-flex;gap:6px">${canEdit?`<button class="bt g sm" data-a="edit2" data-k="${esc(k2(t,r))}">Edit</button>`:''}<button class="bt r sm" data-a="del2" data-k="${esc(k2(t,r))}">Hapus</button></div></td>`:''}</tr>`).join('')}</table></div></div>`}
 const pv2=(t,p,u)=>`<div class="card" style="display:flex;flex-direction:column;gap:12px"><div class="hd"><div><b>${esc(p.name)}</b><div class="mu" style="margin-top:4px">${nf.format(p.m.size)} baris · ${dly(p.from)} – ${dly(p.to)}</div></div><span class="chip ok">Siap diproses</span></div>
 <div class="g5" style="grid-template-columns:repeat(3,1fr)"><div class="sx"><span class="kl">Baru</span><b>${nf.format(p.n)}</b></div>${t==='leads'?`<div class="sx"><span class="kl">Duplikat dalam file</span><b>${nf.format(p.df.length)}</b></div><div class="sx"><span class="kl">Duplikat dengan data lama</span><b>${nf.format(p.dd.length)}</b></div>`:`<div class="sx"><span class="kl">Diperbarui</span><b>${nf.format(p.u)}</b></div><div class="sx"><span class="kl">Sama</span><b>${nf.format(p.s)}</b></div>`}</div>
 ${p.skip?`<div class="mu">${p.skip} baris dilewati (tanggal atau No. WhatsApp kosong / tidak terbaca).</div>`:''}${p.dup&&t!=='leads'?`<div class="mu">${p.dup} baris ganda di dalam file digabung (baris terakhir dipakai).</div>`:''}${t==='leads'&&(p.df.length||p.dd.length)?`<div class="mu">Nomor berikut sudah terdaftar dan <b>tidak akan dimasukkan dua kali</b>${u.mode==='replace'?' (duplikat dengan data lama tidak berlaku pada mode Ganti total)':''}:</div>${dlist(dup2(p.df,p.dd),100)}`:''}
