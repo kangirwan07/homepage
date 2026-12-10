@@ -168,6 +168,25 @@ function phA(i){i.outerHTML='<span class="pha"></span>'}
 <div class="app">
 <aside>
 <div class="pf"><div class="pft"><span class="avt" id="avatar"></span><div class="pfi"><div id="authuser" class="authuser"></div><div id="rolechip" class="rolechip"></div></div></div><button class="bt g sm" id="logoutBtn">Keluar</button></div>
+<nav>
+<div class="kl" style="padding:0 10px 6px">Menu</div>
+<div class="gp open"><button class="gps" type="button" aria-expanded="true">Meta Ads<span class="pm" aria-hidden="true"></span></button><div class="gpb"><div class="gpi"><a class="nv" data-v="dashboard" href="#dashboard">Dashboard</a><a class="nv" data-v="upload" href="#upload">Upload Data</a><a class="nv" data-v="kreatif" href="#kreatif">Kreatif</a><a class="nv" data-v="campaign" href="#campaign">Campaign</a><a class="nv" data-v="grafik" href="#grafik">Grafik</a></div></div></div>
+<div class="gp"><button class="gps" type="button" aria-expanded="false">Leads Report<span class="pm" aria-hidden="true"></span></button><div class="gpb"><div class="gpi"><a class="nv" data-v="leads" href="#leads">Dashboard</a><a class="nv" data-v="leads-upload" href="#leads-upload">Upload Data</a><a class="nv" data-v="leads-chart" href="#leads-chart">Grafik</a></div></div></div>
+<div class="gp"><button class="gps" type="button" aria-expanded="false">Closing Log<span class="pm" aria-hidden="true"></span></button><div class="gpb"><div class="gpi"><a class="nv" data-v="closing" href="#closing">Dashboard</a><a class="nv" data-v="closing-upload" href="#closing-upload">Upload Data</a><a class="nv" data-v="closing-chart" href="#closing-chart">Grafik</a></div></div></div>
+</nav>
+<label class="sw" style="margin-top:auto"><span>Mode gelap</span><input type="checkbox" id="dk" role="switch"><i></i></label>
+<div id="ds" class="mu" style="font-size:11px;line-height:1.6"></div>
+</aside>
+<main id="main"></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const $=s=>document.querySelector(s),p2=n=>String(n).padStart(2,'0');
+const lsGet=(k,d='')=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
+function setAvatar(u){const el=document.getElementById('avatar'),a=document.getElementById('authuser');if(a)a.title=(u&&u.email)||'';if(!el)return;const m=(u&&u.user_metadata)||{},url=m.avatar_url||m.picture;el.textContent=((u&&u.email)||'?')[0].toUpperCase();if(!url)return;const im=new Image();im.referrerPolicy='no-referrer';im.alt='Foto profil';im.onload=()=>{el.textContent='';el.appendChild(im)};im.src=url}
+
 function uiMsg(msg,title='Informasi'){return new Promise(res=>{const m=$('#uimodal');m.querySelector('.uibox').classList.remove('wide');$('#uititle').textContent=title;$('#uitext').textContent=msg;$('#uibody').innerHTML='';$('#uiact').innerHTML='<button class="bt sm" id="uiok">Tutup</button>';m.style.display='flex';$('#uiok').focus();$('#uiok').onclick=()=>{m.style.display='none';res(true)}})}
 function uiConfirm(msg,title='Konfirmasi',danger=false){return new Promise(res=>{const m=$('#uimodal');m.querySelector('.uibox').classList.remove('wide');$('#uititle').textContent=title;$('#uitext').textContent=msg;$('#uibody').innerHTML='';$('#uiact').innerHTML=`<button class="bt g sm" id="uino">Batal</button><button class="bt ${danger?'r':''} sm" id="uiyes">Lanjutkan</button>`;m.style.display='flex';$('#uino').focus();$('#uino').onclick=()=>{m.style.display='none';res(false)};$('#uiyes').onclick=()=>{m.style.display='none';res(true)}})}
 function openEditClosing(key){if(APP_ROLE!=='admin')return;const idx=DB2.closing.findIndex(r=>k2('closing',r)===key);if(idx<0)return;const row=DB2.closing[idx],sc=SCH.closing,m=$('#uimodal');
