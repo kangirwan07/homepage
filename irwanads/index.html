@@ -646,7 +646,21 @@ function grafL(){if(!DB2.leads.length)return emp('leads');const t='leads',F=F2[t
  S.g=g0;return h}
 function grafC(){if(!DB2.closing.length)return emp('closing');const t='closing',F=F2[t],g0=S.g;S.g='day';
  const a=fl2(t),n=a.length,om=sm(a,'tt'),ds=sm(a,'ds'),hg=sm(a,'hg'),mc=a.filter(r=>r.s==='Meta Ads'),[L,V]=ser2(a,F.from,F.to,x=>x.length),[,V2]=ser2(a,F.from,F.to,x=>sm(x,'tt')),cnt=l=>l.length,omz=l=>sm(l,'tt');
- const days=Math.max(L.length,1),actDays=V.filter(v=>v>0).length,mxC=V.length?Math.max(...V):0,mxCI=mxC>0?V.indexOf(mxC):-1,mxO=V2.length?Math.max(...V2):0,mxOI=mxO>0?V2.indexOf(mxO):-1;
+ const days=Math.max(diff(F.from,F.to)+1,1),pt=add(F.from,-1),pf=add(pt,-(days-1)),pa=DB2[t].filter(r=>r.d>=pf&&r.d<=pt&&dim2(t,r));
+ const pn=pa.length,pom=sm(pa,'tt'),pds=sm(pa,'ds'),phg=sm(pa,'hg'),pmc=pa.filter(r=>r.s==='Meta Ads').length;
+ const hp=pa.length>0,dt=(curV,prvV,pts)=>{if(!hp||!(prvV||pts))return'';const d=pts?(curV-prvV)*100:(curV-prvV)/prvV*100;return isFinite(d)?`<div style="font-size:11px;font-weight:500;margin-top:3px;opacity:.92">${d>=0?'▲':'▼'} ${Math.abs(d).toLocaleString('id-ID',{maximumFractionDigits:pts?2:1})}${pts?' poin':'%'} vs periode lalu</div>`:''};
+ const avgOmz=n?om/n:0,pAvgOmz=pn?pom/pn:0,rDisc=hg?ds/hg:0,prDisc=phg?pds/phg:0,omzMeta=sm(mc,'tt'),pOmzMeta=sm(pa.filter(r=>r.s==='Meta Ads'),'tt'),avgDay=n/days,pAvgDay=pn/days;
+ const T8=[
+  ['Total Closing',nf.format(n)+dt(n,pn)],
+  ['Total Omzet',rp(om)+dt(om,pom)],
+  ['Rata-rata / Closing',(n?rp(avgOmz):'–')+dt(avgOmz,pAvgOmz)],
+  ['Total Diskon',rp(ds)+dt(ds,pds)],
+  ['Rasio Diskon',(hg?pc(rDisc,1):'0,0%')+dt(rDisc,prDisc,1)],
+  ['Closing Meta Ads',nf.format(mc.length)+dt(mc.length,pmc)],
+  ['Omzet Meta Ads',rp(omzMeta)+dt(omzMeta,pOmzMeta)],
+  ['Closing / Hari',avgDay.toLocaleString('id-ID',{maximumFractionDigits:2})+dt(avgDay,pAvgDay)]
+ ];
+ const actDays=V.filter(v=>v>0).length,mxC=V.length?Math.max(...V):0,mxCI=mxC>0?V.indexOf(mxC):-1,mxO=V2.length?Math.max(...V2):0,mxOI=mxO>0?V2.indexOf(mxO):-1;
  const cChart=L.length?chart('Closing per Hari',L,V,'bar',fN,0,{
   sub:days+' hari',
   stats:[['Total Closing',nf.format(n)],['Rata-rata / Hari',(n/days).toLocaleString('id-ID',{maximumFractionDigits:2})],['Puncak Harian',mxC?nf.format(mxC)+' ('+dl(L[mxCI])+')':'–'],['Hari Ada Closing',actDays+'/'+days+' hari']],
@@ -684,7 +698,7 @@ function grafC(){if(!DB2.closing.length)return emp('closing');const t='closing',
   stats:[['Hari Tersibuk',n&&topWd[1]?topWd[0]+' ('+nf.format(topWd[1])+')':'–'],['Omzet Hari Tertinggi',om&&topWdO[1]?topWdO[0]+' ('+cp(topWdO[1])+')':'–'],['Rata-rata / Hari',n?(n/7).toLocaleString('id-ID',{maximumFractionDigits:1}):'–']],
   foot:n&&topWd[1]?`<span><b>${topWd[0]}</b> menjadi hari closing terbanyak (<b>${pc(topWd[1]/n,1)}</b>), dengan omzet terbesar pada <b>${topWdO[0]}</b>.</span>`:''
  });
- const h=head2('Grafik Closing Log','Closing Log / <b>Grafik</b>',1)+fbar2(t)+hero('Ringkasan Closing',dly(F.from)+' – '+dly(F.to),[['Total Closing',nf.format(n)],['Total Omzet',rp(om)],['Rata-rata / Closing',n?rp(om/n):'–'],['Total Diskon',rp(ds)],['Closing dari Meta Ads',nf.format(mc.length)]])
+ const h=head2('Grafik Closing Log','Closing Log / <b>Grafik</b>',1)+fbar2(t)+hero('Ringkasan Closing',dly(F.from)+' – '+dly(F.to),T8,'hc4')
  +(F.cm?`<div class="g2">${cum(t,x=>x.length,'Closing Kumulatif: Bulan Berjalan vs Sebelumnya',fN)}${cum(t,x=>sm(x,'tt'),'Omzet Kumulatif: Bulan Berjalan vs Sebelumnya',fR)}</div>${cmpP(t)}`:'')
  +`<div class="g2">${cChart}${oChart}${sDonut}${pkDonut}${rmDonut}${picCard}${thCard}${wdCard}</div>`;
  S.g=g0;return h}
