@@ -592,7 +592,21 @@ const hero=(t,sub,tiles,c)=>`<div style="background:linear-gradient(135deg,#0866
 const DW=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],wd=(a,f)=>{const o=[0,0,0,0,0,0,0];a.forEach(r=>{o[new Date(r.d+'T00:00:00Z').getUTCDay()]+=f(r)});return[1,2,3,4,5,6,0].map(i=>[DW[i],o[i]])},ent=(g,f)=>Object.entries(g).map(([k,l])=>[k,f(l)]).sort((x,y)=>y[1]-x[1]);
 function grafL(){if(!DB2.leads.length)return emp('leads');const t='leads',F=F2[t],g0=S.g;S.g='day';
  const a=fl2(t),n=a.length,c=q=>a.filter(r=>r.q===q).length,hot=c('Hot Prospect'),qu=c('Qualified'),wm=c('Warm'),un=c('Unqualified'),sp=c('Spam / Salah Masuk'),gs=gp2(a,'s'),gc=gp2(a,'p'),[L,V]=ser2(a,F.from,F.to,x=>x.length),pr=(x,y)=>y?pc(x/y,1):'–';
- const days=Math.max(L.length,1),actDays=V.filter(v=>v>0).length,mxV=V.length?Math.max(...V):0,mxI=mxV>0?V.indexOf(mxV):-1;
+ const days=Math.max(diff(F.from,F.to)+1,1),pt=add(F.from,-1),pf=add(pt,-(days-1)),pa=DB2[t].filter(r=>r.d>=pf&&r.d<=pt&&dim2(t,r));
+ const pn=pa.length,pc2=q=>pa.filter(r=>r.q===q).length,phot=pc2('Hot Prospect'),pqu=pc2('Qualified'),pwm=pc2('Warm'),pun=pc2('Unqualified'),psp=pc2('Spam / Salah Masuk');
+ const hp=pa.length>0,dt=(curV,prvV,pts)=>{if(!hp||!(prvV||pts))return'';const d=pts?(curV-prvV)*100:(curV-prvV)/prvV*100;return isFinite(d)?`<div style="font-size:11px;font-weight:500;margin-top:3px;opacity:.92">${d>=0?'▲':'▼'} ${Math.abs(d).toLocaleString('id-ID',{maximumFractionDigits:pts?2:1})}${pts?' poin':'%'} vs periode lalu</div>`:''};
+ const avgDay=n/days,pAvgDay=pn/days,rProsp=n?(hot+qu)/n:0,prProsp=pn?(phot+pqu)/pn:0;
+ const T8=[
+  ['Total Leads',nf.format(n)+dt(n,pn)],
+  ['Hot Prospect',nf.format(hot)+dt(hot,phot)],
+  ['Qualified',nf.format(qu)+dt(qu,pqu)],
+  ['Warm',nf.format(wm)+dt(wm,pwm)],
+  ['Unqualified',nf.format(un)+dt(un,pun)],
+  ['Rasio Prospek',pr(hot+qu,n)+dt(rProsp,prProsp,1)],
+  ['Leads / Hari',avgDay.toLocaleString('id-ID',{maximumFractionDigits:1})+dt(avgDay,pAvgDay)],
+  ['Spam / Salah Masuk',nf.format(sp)+dt(sp,psp)]
+ ];
+ const actDays=V.filter(v=>v>0).length,mxV=V.length?Math.max(...V):0,mxI=mxV>0?V.indexOf(mxV):-1;
  const lChart=L.length?chart('Leads per Hari',L,V,'bar',fN,0,{
   sub:days+' hari',
   stats:[['Total Periode',nf.format(n)],['Rata-rata / Hari',(n/days).toLocaleString('id-ID',{maximumFractionDigits:1})],['Puncak Harian',mxV?nf.format(mxV)+' ('+dl(L[mxI])+')':'–'],['Hari Aktif',actDays+'/'+days+' hari']],
@@ -626,7 +640,7 @@ function grafL(){if(!DB2.leads.length)return emp('leads');const t='leads',F=F2[t
   stats:[['Hari Tersibuk',n&&topWd[1]?topWd[0]+' ('+nf.format(topWd[1])+')':'–'],['Hari Tersepi',n&&lowWd?lowWd[0]+' ('+nf.format(lowWd[1])+')':'–'],['Rata-rata / Hari Kerja',n?nf.format(Math.round(n/7)):'–']],
   foot:n&&topWd[1]?`<span><b>${topWd[0]}</b> menyumbang <b>${pc(topWd[1]/n,1)}</b> dari total leads masuk pada periode ini.</span>`:''
  });
- const h=head2('Grafik Leads Report','Leads Report / <b>Grafik</b>',1,CSVB)+fbar2(t)+hero('Ringkasan Leads',dly(F.from)+' – '+dly(F.to),[['Total Leads',nf.format(n)],['Hot Prospect',nf.format(hot)],['Qualified',nf.format(qu)],['Rasio Prospek',pr(hot+qu,n)],['Spam / Salah Masuk',nf.format(sp)]])
+ const h=head2('Grafik Leads Report','Leads Report / <b>Grafik</b>',1,CSVB)+fbar2(t)+hero('Ringkasan Leads',dly(F.from)+' – '+dly(F.to),T8,'hc4')
  +(F.cm?`<div class="g2">${cum(t,x=>x.length,'Leads Kumulatif: Bulan Berjalan vs Sebelumnya',fN)}${cmpP(t)}</div>`:'')
  +`<div class="g2">${lChart}${qDonut}${sDonut}${fCard}${csCard}${srcStkCard}${rSrcCard}${wdCard}</div>`;
  S.g=g0;return h}
