@@ -148,6 +148,20 @@ circle.sg{transition:stroke-width .15s,opacity .2s}circle.sg:hover{stroke-width:
 .dvr{display:grid;grid-template-columns:minmax(95px,32%) 1fr 68px;gap:8px;align-items:center;margin-top:7px;font-size:12px}.dvb{position:relative;height:9px;background:var(--row);border-radius:6px}.dvb:before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--mu);opacity:.5}.dvb i{position:absolute;top:0;height:100%;border-radius:6px}.dvr b{text-align:right}
 tr[data-a=sel]{cursor:pointer}tr[data-a=sel]:hover td{background:var(--row)}
 .hc4{--hc:repeat(4,minmax(0,1fr))}
+.cstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--ln)}
+.cstat{background:var(--bg);border-radius:8px;padding:6px 8px;min-width:0}
+.cstat span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cstat b{display:block;font-family:'Inter Tight','Inter',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:700;color:var(--ink);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cfoot{margin-top:8px;padding-top:8px;border-top:1px solid var(--ln);font-size:11.5px;color:var(--mu);line-height:1.45;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cfoot b{color:var(--ink);font-weight:600}
+.hb-list{display:flex;flex-direction:column;gap:7px}.hb-list .hb{margin-top:0}
+.hb-val{display:inline-flex;align-items:center;gap:6px;justify-content:flex-end}.hb-pct{font-size:11px;color:var(--mu);font-weight:400}
+.stk-list{display:flex;flex-direction:column;gap:9px}
+.stk-item{display:flex;flex-direction:column;gap:4px}
+.stk-hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12.5px}
+.stk-meta{display:inline-flex;align-items:center;gap:8px}
+.stk-rate{font-size:11px;color:var(--okc);font-weight:600;background:var(--okb);padding:1px 7px;border-radius:999px}
+.stk-leg{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--mu);padding-top:6px;border-top:1px solid var(--ln)}
 .fchips{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
 .fchip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:var(--t);color:var(--bd);font-size:11px;font-weight:600}
 .uimodal{position:fixed;inset:0;z-index:10001;background:rgba(14,16,23,.55);display:none;align-items:center;justify-content:center;padding:20px}
@@ -309,13 +323,16 @@ let HP=true;const dlt=(c,p,pts,g)=>{if(!S.cmp||!HP||(!p&&!pts))return'';const d=
 const kpi=(l,v,d,c,x)=>`<div class="card k ${x||''} ${c||''}"><div><div class="kl">${l}</div><div class="kv">${v}</div></div>${d||''}</div>`;
 
 /* ---------- grafik SVG dasar ---------- */
-function chart(title,L,V,kind,f,line){const W=MW(),H=W>500?180:200,l=54,b=24,tp=12,r=12,n=L.length,mx=Math.max(...V.filter(v=>v!=null),line||0,1)*1.12,X=i=>l+(i+.5)*(W-l-r)/n,Y=v=>tp+(H-tp-b)*(1-v/mx);let g='',d='';
+function chart(title,L,V,kind,f,line,ext){const W=MW(),H=W>500?180:200,l=54,b=24,tp=12,r=12,n=L.length,mx=Math.max(...V.filter(v=>v!=null),line||0,1)*1.12,X=i=>l+(i+.5)*(W-l-r)/n,Y=v=>tp+(H-tp-b)*(1-v/mx);let g='',d='';
  for(let i=0;i<=3;i++){const v=mx*i/3;g+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end" font-size="10" class="gt">${f(v,1)}</text>`}
  if(kind==='bar'){const w=Math.max((W-l-r)/n*.7,1);V.forEach((v,i)=>{if(v!=null)d+=`<rect x="${X(i)-w/2}" y="${Y(v)}" width="${w}" height="${Math.max(H-b-Y(v),0)}" rx="2" class="gb" ${TIP(lb(L[i]),f(v))}></rect>`})}
  else{let p='',pen=0;V.forEach((v,i)=>{if(v==null){pen=0;return}p+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen=1});d=`<path d="${p}" class="gs"/>`+V.map((v,i)=>v==null?'':`<circle cx="${X(i)}" cy="${Y(v)}" r="3" class="gb" ${TIP(lb(L[i]),f(v))}></circle>`).join('')}
  if(line)d+=`<line x1="${l}" x2="${W-r}" y1="${Y(line)}" y2="${Y(line)}" class="gr" stroke-dasharray="6 5"/><text x="${W-r}" y="${Y(line)-5}" text-anchor="end" font-size="10" class="gq">Target ${rp(line)}</text>`;
  const xl=[...new Set([0,n>>1,n-1])].map(i=>`<text x="${X(i)}" y="${H-5}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}" font-size="10" class="gt">${lb(L[i])}</text>`).join('');
- return`<div class="card"><b>${title}</b><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${title}">${g}${d}${xl}</svg></div>`}
+ const ex=ext||{};
+ const stats=ex.stats&&ex.stats.length?`<div class="cstats">${ex.stats.map(([k,v])=>`<div class="cstat"><span>${esc(k)}</span><b>${v}</b></div>`).join('')}</div>`:'';
+ const foot=ex.foot?`<div class="cfoot">${ex.foot}</div>`:'';
+ return`<div class="card" style="display:flex;flex-direction:column;justify-content:space-between"><div><div class="ch"><b>${title}</b>${ex.sub?`<span class="mu">${ex.sub}</span>`:''}</div><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${title}">${g}${d}${xl}</svg></div><div>${stats}${foot}</div></div>`}
 
 /* ---------- tabel (klik header untuk urutkan) ---------- */
 function tbl(id,title,first,key,a,lim){const g={};a.forEach(r=>(g[r[key]]=g[r[key]]||[]).push(r));
@@ -508,7 +525,10 @@ function fbar2(t){const sc=SCH[t],F=F2[t],pk=[...new Set(DB2[t].map(r=>r.pk).fil
  dim=([k,l,o])=>`<label>${l.toUpperCase()}<select data-f="${k}">${['All',...new Set([...(o||pk),...DB2[t].map(r=>r[k]).filter(Boolean)])].map(x=>`<option ${x===F[k]?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`;
  return`<div class="card fb"><div class="fr"><label>DARI<input type="date" id="g1" value="${F.from}"></label><label>SAMPAI<input type="date" id="g2" value="${F.to}"></label>${sc.dims.map(dim).join('')}<div class="fa"><button class="bt g" data-a="reset2">Reset</button><button class="bt" data-a="apply2">Terapkan</button></div></div><div class="fo"><label class="ck"><input type="checkbox" id="gcm" ${F.cm?'checked':''}>Bandingkan bulan berjalan vs bulan sebelumnya</label><div class="fch"><span class="kl">Pintasan</span>${[['7','7 hari'],['14','14 hari'],['30','30 hari'],['m0','Bulan ini'],['m1','Bulan lalu']].map(([r,x])=>`<button class="bt g sm" data-a="rg2" data-r="${r}">${x}</button>`).join('')}</div></div></div>`}
 function ser2(a,f,t,fn){const m=new Map();a.forEach(r=>(m.get(r.d)||m.set(r.d,[]).get(r.d)).push(r));const L=[],V=[];for(let k=f;k<=t;k=add(k,1)){L.push(k);V.push(fn(m.get(k)||[]))}return[L,V]}
-const hb=(title,it,f,c,sel,sub)=>{const mx=Math.max(...it.map(x=>x[1]),1),on=sel!==undefined;return`<div class="card"><div class="ch"><b>${title}</b>${sub?`<span class="mu">${sub}</span>`:''}</div>${it.length?it.map(([l,v])=>`<div class="hb${on?' sl':''}${on&&sel&&sel!==l?' dm':''}" ${on?`data-a="sel" data-k="${esc(l)}"`:''} ${TIP(l,f(v))}><span>${esc(l)}</span><div class="bar"><i style="width:${v/mx*100}%${c&&c[l]?';background:'+c[l]:''}"></i></div><b class="n">${f(v)}</b></div>`).join(''):'<div class="mu" style="margin-top:8px">Belum ada data.</div>'}</div>`};
+const hb=(title,it,f,c,sel,sub,ext)=>{const mx=Math.max(...it.map(x=>x[1]),1),on=sel!==undefined,ex=ext||{},tot=ex.tot!=null?ex.tot:it.reduce((s,x)=>s+(+x[1]||0),0),showPct=ex.pct!==false&&tot>0;
+ const stats=ex.stats&&ex.stats.length?`<div class="cstats">${ex.stats.map(([k,v])=>`<div class="cstat"><span>${esc(k)}</span><b>${v}</b></div>`).join('')}</div>`:'';
+ const foot=ex.foot?`<div class="cfoot">${ex.foot}</div>`:'';
+ return`<div class="card" style="display:flex;flex-direction:column;justify-content:space-between"><div><div class="ch"><b>${title}</b>${sub?`<span class="mu">${sub}</span>`:''}</div><div class="hb-list">${it.length?it.map(([l,v],i)=>{const pStr=showPct?pc(v/tot,1):'',hint=ex.hints&&ex.hints[i]?ex.hints[i]:(pStr?f(v)+' ('+pStr+')':f(v));return`<div class="hb${on?' sl':''}${on&&sel&&sel!==l?' dm':''}" ${on?`data-a="sel" data-k="${esc(l)}"`:''} ${TIP(l,hint)}><span>${esc(l)}</span><div class="bar"><i style="width:${v/mx*100}%${c&&c[l]?';background:'+c[l]:''}"></i></div><span class="hb-val">${pStr?`<span class="hb-pct n">${pStr}</span>`:''}<b class="n">${f(v)}</b></span></div>`}).join(''):'<div class="mu">Belum ada data.</div>'}</div></div><div>${stats}${foot}</div></div>`};
 const tc=(title,hd,rows)=>`<div class="card" style="padding:4px 4px 0"><div class="hd" style="padding:8px 10px"><b style="font-size:15px">${title}</b></div><div class="tw"><table><tr>${hd.map(x=>`<th style="cursor:default">${x}</th>`).join('')}</tr>${rows||`<tr><td colspan="${hd.length}">Tidak ada data.</td></tr>`}</table></div></div>`;
 const xt=(title,a,key,first)=>{const g=gp2(a,key);return tc(title,[first,...LQ,'Total','% Prospek'],Object.keys(g).sort((x,y)=>g[y].length-g[x].length).map(k=>{const L=g[k],c=LQ.map(q=>L.filter(r=>r.q===q).length);return`<tr><td>${esc(k)}</td>${c.map(v=>`<td>${nf.format(v)}</td>`).join('')}<td><b>${nf.format(L.length)}</b></td><td>${pc((c[0]+c[1])/L.length,1)}</td></tr>`}).join(''))};
 const ct2=(title,a,key,first,cv)=>{const g=gp2(a,key),tot=sm(a,'tt');return tc(title,[first,'Closing','Omzet','Rata-rata','Diskon','% Omzet',...(cv?['Closing ÷ Leads']:[])],Object.keys(g).sort((x,y)=>sm(g[y],'tt')-sm(g[x],'tt')).map(k=>{const L=g[k],o=sm(L,'tt');return`<tr><td>${esc(k)}</td><td>${nf.format(L.length)}</td><td>${rp(o)}</td><td>${rp(o/L.length)}</td><td>${rp(sm(L,'ds'))}</td><td>${tot?pc(o/tot,1):'–'}</td>${cv?`<td>${cv(k,L)}</td>`:''}</tr>`}).join(''))};
@@ -553,31 +573,106 @@ function cum(t,fn,title,f){const c=mcmp(t);if(!c)return'';const dm=m=>new Date(D
  W=MW(),H=W>500?180:200,l=52,b=24,tp=12,r=12,mx=Math.max(...A,...B,1)*1.1,X=d=>l+(d-1)*(W-l-r)/Math.max(N-1,1),Y=v=>tp+(H-tp-b)*(1-v/mx),P=z=>z.map((v,i)=>(i?'L':'M')+X(i+1).toFixed(1)+' '+Y(v).toFixed(1)).join('');
  let g='';for(let i=0;i<=3;i++){const v=mx*i/3;g+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end" font-size="10" class="gt">${f(v,1)}</text>`}
  const xl=[1,Math.ceil(N/2),N].map(d=>`<text x="${X(d)}" y="${H-5}" text-anchor="middle" font-size="10" class="gt">tgl ${d}</text>`).join('');
- return`<div class="card"><div class="hd"><b>${title}</b><span class="mu" style="font-size:11px"><b style="color:var(--b)">━</b> ${mlb(c.m)} &nbsp;<b style="color:#F5A524">━</b> ${mlb(c.p)}</span></div><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${title}">${g}<path d="${P(B)}" fill="none" stroke="#F5A524" stroke-width="2.5" stroke-linejoin="round"/><path d="${P(A)}" class="gs"/>${xl}${Array.from({length:N},(_,i)=>`<rect class="hv" x="${X(i+1)-(W-l-r)/Math.max(N-1,1)/2}" y="${tp}" width="${(W-l-r)/Math.max(N-1,1)}" height="${H-tp-b}" ${TIP('Tanggal '+(i+1),mlb(c.m)+': '+(A[i]===undefined?'–':f(A[i])),mlb(c.p)+': '+(B[i]===undefined?'–':f(B[i])))}/>`).join('')}</svg></div>`}
+ const curTot=A[A.length-1]||0,prvSame=B[Math.min(c.n,dp)-1]||0,prvFull=B[B.length-1]||0,diffPct=prvSame?(curTot-prvSame)/prvSame*100:null;
+ const diffTxt=diffPct==null?'–':`<span class="${diffPct>=0?'up':'dn'}">${diffPct>=0?'▲':'▼'} ${Math.abs(diffPct).toLocaleString('id-ID',{maximumFractionDigits:1})}%</span>`;
+ const progTxt=prvFull?pc(curTot/prvFull,1)+' dari total '+mlb(c.p):'–';
+ return`<div class="card" style="display:flex;flex-direction:column;justify-content:space-between"><div><div class="hd"><b>${title}</b><span class="mu" style="font-size:11px"><b style="color:var(--b)">━</b> ${mlb(c.m)} &nbsp;<b style="color:#F5A524">━</b> ${mlb(c.p)}</span></div><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${title}">${g}<path d="${P(B)}" fill="none" stroke="#F5A524" stroke-width="2.5" stroke-linejoin="round"/><path d="${P(A)}" class="gs"/>${xl}${Array.from({length:N},(_,i)=>`<rect class="hv" x="${X(i+1)-(W-l-r)/Math.max(N-1,1)/2}" y="${tp}" width="${(W-l-r)/Math.max(N-1,1)}" height="${H-tp-b}" ${TIP('Tanggal '+(i+1),mlb(c.m)+': '+(A[i]===undefined?'–':f(A[i])),mlb(c.p)+': '+(B[i]===undefined?'–':f(B[i])))}/>`).join('')}</svg></div><div><div class="cstats"><div class="cstat"><span>${esc(mlb(c.m))} (1–${c.n})</span><b>${f(curTot)}</b></div><div class="cstat"><span>${esc(mlb(c.p))} (1–${c.n})</span><b>${f(prvSame)}</b></div><div class="cstat"><span>Selisih Periode</span><b>${diffTxt}</b></div><div class="cstat"><span>Total ${esc(mlb(c.p))}</span><b>${f(prvFull)}</b></div></div><div class="cfoot"><span>Capaian kumulatif tgl 1–${c.n}: <b>${progTxt}</b></span></div></div></div>`}
 const PAL=['#0866FF','#F5A524','#12B76A','#E5484D','#7A5AF8','#06AED4','#EE46BC','#8B93A7','#84CC16','#F97316','#14B8A6'];
-function donut(title,it,cols,cf,sel,sub){const tot=it.reduce((x,y)=>x+y[1],0),R=50,C=2*Math.PI*R,on=sel!==undefined,col=(l,i)=>(cols&&cols[l])||PAL[i%PAL.length],fm=cf||nf.format;let o=0;
+function donut(title,it,cols,cf,sel,sub,foot){const tot=it.reduce((x,y)=>x+y[1],0),R=50,C=2*Math.PI*R,on=sel!==undefined,col=(l,i)=>(cols&&cols[l])||PAL[i%PAL.length],fm=cf||nf.format;let o=0;
  const sg=tot?it.map(([l,v],i)=>{if(!v)return'';const d=v/tot*C,pk=on&&l!=='Lainnya',e=`<circle class="sg${pk?' sl':''}${on&&sel&&sel!==l?' dm':''}" r="${R}" cx="68" cy="68" fill="none" stroke="${col(l,i)}" stroke-width="20" stroke-dasharray="${d} ${C-d}" stroke-dashoffset="${-o}" transform="rotate(-90 68 68)" ${pk?`data-a="sel" data-k="${esc(l)}"`:''} ${TIP(l,fm(v),pc(v/tot,1))}/>`;o+=d;return e}).join(''):'';
- return`<div class="card"><div class="ch"><b>${title}</b>${sub?`<span class="mu">${sub}</span>`:''}</div><div class="dn"><svg viewBox="0 0 136 136" role="img" aria-label="${title}"><circle r="${R}" cx="68" cy="68" fill="none" stroke="var(--row)" stroke-width="20"/>${sg}<text x="68" y="64" text-anchor="middle" font-size="10.5" class="gt">Total</text><text x="68" y="81" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)" style="font-family:'Inter Tight','Inter',system-ui,sans-serif;font-variant-numeric:tabular-nums">${fm(tot)}</text></svg><div class="dl">${it.map(([l,v],i)=>{const pk=on&&l!=='Lainnya';return`<div class="dr${pk?' sl':''}${on&&sel&&sel!==l?' dm':''}" ${pk?`data-a="sel" data-k="${esc(l)}"`:''} ${TIP(l,fm(v),tot?pc(v/tot,1):'–')}><span><i style="background:${col(l,i)}"></i>${esc(l)}</span><span class="dr-val"><span class="dr-sub n">${fm(v)}</span><b class="n">${tot?pc(v/tot,1):'–'}</b></span></div>`}).join('')||'<span class="mu">Belum ada data.</span>'}</div></div></div>`}
+ return`<div class="card" style="display:flex;flex-direction:column;justify-content:space-between"><div><div class="ch"><b>${title}</b>${sub?`<span class="mu">${sub}</span>`:''}</div><div class="dn"><svg viewBox="0 0 136 136" role="img" aria-label="${title}"><circle r="${R}" cx="68" cy="68" fill="none" stroke="var(--row)" stroke-width="20"/>${sg}<text x="68" y="64" text-anchor="middle" font-size="10.5" class="gt">Total</text><text x="68" y="81" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)" style="font-family:'Inter Tight','Inter',system-ui,sans-serif;font-variant-numeric:tabular-nums">${fm(tot)}</text></svg><div class="dl">${it.map(([l,v],i)=>{const pk=on&&l!=='Lainnya';return`<div class="dr${pk?' sl':''}${on&&sel&&sel!==l?' dm':''}" ${pk?`data-a="sel" data-k="${esc(l)}"`:''} ${TIP(l,fm(v),tot?pc(v/tot,1):'–')}><span><i style="background:${col(l,i)}"></i>${esc(l)}</span><span class="dr-val"><span class="dr-sub n">${fm(v)}</span><b class="n">${tot?pc(v/tot,1):'–'}</b></span></div>`}).join('')||'<span class="mu">Belum ada data.</span>'}</div></div></div>${foot?`<div class="cfoot">${foot}</div>`:''}</div>`}
 function pieChart(title,it,cols,cf,sel,sub){const tot=it.reduce((x,y)=>x+y[1],0),R=58,cx=68,cy=68,on=sel!==undefined,col=(l,i)=>(cols&&cols[l])||PAL[i%PAL.length],fm=cf||nf.format;let ang=-Math.PI/2;
  const slices=tot?it.map(([l,v],i)=>{if(!v)return'';const sw=v/tot*Math.PI*2,pk=on&&l!=='Lainnya';
   if(sw>=Math.PI*1.999)return`<circle class="psl${pk?' sl':''}" cx="${cx}" cy="${cy}" r="${R}" fill="${col(l,i)}" ${pk?`data-a="sel" data-k="${esc(l)}"`:''} ${TIP(l,fm(v),'100%')}/>`;
   const x1=cx+R*Math.cos(ang),y1=cy+R*Math.sin(ang),x2=cx+R*Math.cos(ang+sw),y2=cy+R*Math.sin(ang+sw),lg=sw>Math.PI?1:0;ang+=sw;
   return`<path class="psl${pk?' sl':''}${on&&sel&&sel!==l?' dm':''}" d="M${cx} ${cy}L${x1.toFixed(2)} ${y1.toFixed(2)}A${R} ${R} 0 ${lg} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}Z" fill="${col(l,i)}" stroke="var(--card)" stroke-width="1.5" ${pk?`data-a="sel" data-k="${esc(l)}"`:''} ${TIP(l,fm(v),pc(v/tot,1))}/>`}).join(''):'';
  return`<div class="card"><div class="ch"><b>${title}</b>${sub?`<span class="mu">${sub}</span>`:''}</div><div class="dn"><svg viewBox="0 0 136 136" role="img" aria-label="${title}"><circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--row)"/>${slices}</svg><div class="dl">${it.map(([l,v],i)=>{const pk=on&&l!=='Lainnya';return`<div class="dr${pk?' sl':''}${on&&sel&&sel!==l?' dm':''}" ${pk?`data-a="sel" data-k="${esc(l)}"`:''} ${TIP(l,fm(v),tot?pc(v/tot,1):'–')}><span><i style="background:${col(l,i)}"></i>${esc(l)}</span><span class="dr-val"><span class="dr-sub n">${fm(v)}</span><b class="n">${tot?pc(v/tot,1):'–'}</b></span></div>`}).join('')||'<span class="mu">Belum ada data.</span>'}</div></div></div>`}
-const stk=(title,g,segs,cols)=>`<div class="card"><b>${title}</b>${Object.keys(g).map(k=>{const L=g[k],n=L.length||1;return`<div style="margin-top:8px"><div style="display:flex;justify-content:space-between;margin-bottom:3px"><span>${esc(k)}</span><b class="n">${nf.format(L.length)}</b></div><div style="display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--row)">${segs.map(s=>{const c=L.filter(r=>r.q===s).length;return c?`<i title="${esc(s)}: ${c}" style="width:${c/n*100}%;background:${cols[s]}"></i>`:''}).join('')}</div></div>`}).join('')||'<div class="mu" style="margin-top:8px">Belum ada data.</div>'}<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:11px;color:var(--mu)">${segs.map(s=>`<span><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:${cols[s]};margin-right:5px"></i>${s}</span>`).join('')}</div></div>`;
+const stk=(title,g,segs,cols,sub,foot)=>{const keys=Object.keys(g).sort((a,b)=>g[b].length-g[a].length);return`<div class="card" style="display:flex;flex-direction:column;justify-content:space-between"><div><div class="ch"><b>${title}</b>${sub?`<span class="mu">${sub}</span>`:''}</div><div class="stk-list">${keys.length?keys.map(k=>{const L=g[k],n=L.length||1,pr=L.filter(r=>r.q==='Hot Prospect'||r.q==='Qualified').length;return`<div class="stk-item"><div class="stk-hd"><span>${esc(k)}</span><span class="stk-meta"><span class="stk-rate n" title="Rasio Prospek (Hot + Qualified)">Prospek ${pc(pr/n,1)}</span><b class="n">${nf.format(L.length)}</b></span></div><div style="display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--row)">${segs.map(s=>{const c=L.filter(r=>r.q===s).length;return c?`<i ${TIP(esc(k)+' · '+s,nf.format(c)+' ('+pc(c/n,1)+')')} style="width:${c/n*100}%;background:${cols[s]}"></i>`:''}).join('')}</div></div>`}).join(''):'<div class="mu">Belum ada data.</div>'}</div></div><div style="margin-top:10px"><div class="stk-leg">${segs.map(s=>`<span><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:${cols[s]};margin-right:5px"></i>${s}</span>`).join('')}</div>${foot?`<div class="cfoot" style="margin-top:8px">${foot}</div>`:''}</div></div>`};
 const hero=(t,sub,tiles,c)=>`<div style="background:linear-gradient(135deg,#0866FF,#4C9AFF);color:#fff;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:12px"><div><div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.9">${sub}</div><div class="ht" style="font-size:20px;font-weight:700;margin-top:2px">${t}</div></div><div class="${c||''}" style="display:grid;grid-template-columns:var(--hc,repeat(5,minmax(0,1fr)));gap:8px;align-items:stretch">${tiles.map(([l,v])=>`<div style="background:rgba(255,255,255,.16);border-radius:12px;padding:12px 14px;min-width:0;min-height:84px;display:flex;flex-direction:column;justify-content:space-between"><div style="font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;opacity:.9">${l}</div><div class="n" style="font-size:clamp(16px,1.4vw,21px);font-weight:700;margin-top:4px;line-height:1.2;overflow-wrap:anywhere">${v}</div></div>`).join('')}</div></div>`;
 const DW=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],wd=(a,f)=>{const o=[0,0,0,0,0,0,0];a.forEach(r=>{o[new Date(r.d+'T00:00:00Z').getUTCDay()]+=f(r)});return[1,2,3,4,5,6,0].map(i=>[DW[i],o[i]])},ent=(g,f)=>Object.entries(g).map(([k,l])=>[k,f(l)]).sort((x,y)=>y[1]-x[1]);
 function grafL(){if(!DB2.leads.length)return emp('leads');const t='leads',F=F2[t],g0=S.g;S.g='day';
- const a=fl2(t),n=a.length,c=q=>a.filter(r=>r.q===q).length,hot=c('Hot Prospect'),qu=c('Qualified'),sp=c('Spam / Salah Masuk'),gs=gp2(a,'s'),gc=gp2(a,'p'),[L,V]=ser2(a,F.from,F.to,x=>x.length),pr=(x,y)=>y?pc(x/y,1):'–';
+ const a=fl2(t),n=a.length,c=q=>a.filter(r=>r.q===q).length,hot=c('Hot Prospect'),qu=c('Qualified'),wm=c('Warm'),un=c('Unqualified'),sp=c('Spam / Salah Masuk'),gs=gp2(a,'s'),gc=gp2(a,'p'),[L,V]=ser2(a,F.from,F.to,x=>x.length),pr=(x,y)=>y?pc(x/y,1):'–';
+ const days=Math.max(L.length,1),actDays=V.filter(v=>v>0).length,mxV=V.length?Math.max(...V):0,mxI=mxV>0?V.indexOf(mxV):-1;
+ const lChart=L.length?chart('Leads per Hari',L,V,'bar',fN,0,{
+  sub:days+' hari',
+  stats:[['Total Periode',nf.format(n)],['Rata-rata / Hari',(n/days).toLocaleString('id-ID',{maximumFractionDigits:1})],['Puncak Harian',mxV?nf.format(mxV)+' ('+dl(L[mxI])+')':'–'],['Hari Aktif',actDays+'/'+days+' hari']],
+  foot:n?`<span>Rata-rata <b>${(n/days).toLocaleString('id-ID',{maximumFractionDigits:1})}</b> leads/hari pada ${actDays} hari aktif</span><span>Puncak: <b>${dl(L[mxI])}</b></span>`:''
+ }):'';
+ const qIt=LQ.map(q=>[q,c(q)]),topQ=[...qIt].sort((x,y)=>y[1]-x[1])[0];
+ const qDonut=donut('Kualitas Leads',qIt,QC,nf.format,undefined,LQ.length+' kategori',n?`<span>Dominan: <b>${esc(topQ[0])}</b> (${pc(topQ[1]/n,1)})</span><span>Prospek: <b>${nf.format(hot+qu)}</b> (${pr(hot+qu,n)})</span>`:'');
+ const sEnt=ent(gs,l=>l.length),topS=sEnt[0],secS=sEnt[1];
+ const sDonut=donut('Sumber Leads',sEnt,0,nf.format,undefined,sEnt.length+' kanal',n&&topS?`<span>Kanal utama: <b>${esc(topS[0])}</b> (${pc(topS[1]/n,1)})</span>${secS?`<span>#2 ${esc(secS[0])} (${pc(secS[1]/n,1)})</span>`:''}`:'');
+ const fItems=[['Total Leads',n],['Prospek (Hot + Qualified)',hot+qu],['Hot Prospect',hot]];
+ const fCard=hb('Funnel Prospek',fItems,v=>nf.format(v),{'Total Leads':'#0866FF','Prospek (Hot + Qualified)':'#12B76A','Hot Prospect':'#E5484D'},undefined,'Konversi kualitas',{
+  tot:n,
+  hints:['100% dari total leads masuk',`Konversi Total → Prospek: ${pr(hot+qu,n)}`,`Konversi Prospek → Hot: ${pr(hot,hot+qu)} · dari Total: ${pr(hot,n)}`],
+  stats:[['Total → Prospek',pr(hot+qu,n)],['Prospek → Hot',pr(hot,hot+qu)],['Non-Prospek',nf.format(wm+un+sp)+' ('+pr(wm+un+sp,n)+')']],
+  foot:n?`<span>Dari <b>${nf.format(n)}</b> leads, <b>${nf.format(hot+qu)}</b> terkualifikasi dan <b>${nf.format(hot)}</b> berstatus Hot Prospect.</span>`:''
+ });
+ const csEntries=Object.entries(gc),topCs=[...csEntries].sort((x,y)=>y[1].length-x[1].length)[0];
+ const bestCs=csEntries.filter(([,l])=>l.length>=3).map(([k,l])=>[k,l.filter(r=>r.q==='Hot Prospect'||r.q==='Qualified').length/l.length]).sort((x,y)=>y[1]-x[1])[0];
+ const csCard=stk('Kualitas Leads per CS',gc,LQ,QC,csEntries.length+' PIC/CS',n&&topCs?`<span>Volume terbanyak: <b>${esc(topCs[0])}</b> (${nf.format(topCs[1].length)})</span>${bestCs?`<span>Rasio prospek tertinggi: <b>${esc(bestCs[0])}</b> (${pc(bestCs[1],1)})</span>`:''}`:'');
+ const bestSrc=Object.entries(gs).filter(([,l])=>l.length>=3).map(([k,l])=>[k,l.filter(r=>r.q==='Hot Prospect'||r.q==='Qualified').length/l.length]).sort((x,y)=>y[1]-x[1])[0];
+ const srcStkCard=stk('Kualitas Leads per Sumber',gs,LQ,QC,Object.keys(gs).length+' sumber',n&&topS?`<span>Volume terbanyak: <b>${esc(topS[0])}</b> (${nf.format(topS[1])})</span>${bestSrc?`<span>Kualitas terbaik: <b>${esc(bestSrc[0])}</b> (${pc(bestSrc[1],1)})</span>`:''}`:'');
+ const rSrc=ent(gs,l=>l.filter(r=>r.q==='Hot Prospect'||r.q==='Qualified').length/l.length),topRSrc=rSrc[0];
+ const rSrcCard=hb('Rasio Prospek per Sumber',rSrc,v=>pc(v,1),0,undefined,'(Hot + Qualified) ÷ Total',{
+  pct:false,
+  hints:rSrc.map(([k])=>{const L2=gs[k]||[],pr2=L2.filter(r=>r.q==='Hot Prospect'||r.q==='Qualified').length;return`${nf.format(pr2)} prospek dari ${nf.format(L2.length)} leads (${pc(pr2/(L2.length||1),1)})`}),
+  foot:n&&topRSrc?`<span>Efektivitas tertinggi: <b>${esc(topRSrc[0])}</b> (${pc(topRSrc[1],1)} prospek dari ${nf.format((gs[topRSrc[0]]||[]).length)} leads)</span><span>Rata-rata semua sumber: <b>${pr(hot+qu,n)}</b></span>`:''
+ });
+ const wdIt=wd(a,()=>1),topWd=[...wdIt].sort((x,y)=>y[1]-x[1])[0],lowWd=[...wdIt].sort((x,y)=>x[1]-y[1])[0];
+ const wdCard=hb('Hari Tersibuk',wdIt,v=>nf.format(v),0,undefined,'Distribusi hari masuk',{
+  tot:n,
+  stats:[['Hari Tersibuk',n&&topWd[1]?topWd[0]+' ('+nf.format(topWd[1])+')':'–'],['Hari Tersepi',n&&lowWd?lowWd[0]+' ('+nf.format(lowWd[1])+')':'–'],['Rata-rata / Hari Kerja',n?nf.format(Math.round(n/7)):'–']],
+  foot:n&&topWd[1]?`<span><b>${topWd[0]}</b> menyumbang <b>${pc(topWd[1]/n,1)}</b> dari total leads masuk pada periode ini.</span>`:''
+ });
  const h=head2('Grafik Leads Report','Leads Report / <b>Grafik</b>',1,CSVB)+fbar2(t)+hero('Ringkasan Leads',dly(F.from)+' – '+dly(F.to),[['Total Leads',nf.format(n)],['Hot Prospect',nf.format(hot)],['Qualified',nf.format(qu)],['Rasio Prospek',pr(hot+qu,n)],['Spam / Salah Masuk',nf.format(sp)]])
  +(F.cm?`<div class="g2">${cum(t,x=>x.length,'Leads Kumulatif: Bulan Berjalan vs Sebelumnya',fN)}${cmpP(t)}</div>`:'')
- +`<div class="g2">${L.length?chart('Leads per Hari',L,V,'bar',fN):''}${donut('Kualitas Leads',LQ.map(q=>[q,c(q)]),QC)}${donut('Sumber Leads',ent(gs,l=>l.length))}${hb('Funnel Prospek',[['Total Leads',n],['Prospek (Hot + Qualified)',hot+qu],['Hot Prospect',hot]],v=>nf.format(v))}${stk('Kualitas Leads per CS',gc,LQ,QC)}${stk('Kualitas Leads per Sumber',gs,LQ,QC)}${hb('Rasio Prospek per Sumber',ent(gs,l=>l.filter(r=>r.q==='Hot Prospect'||r.q==='Qualified').length/l.length),v=>pc(v,1))}${hb('Hari Tersibuk',wd(a,()=>1),v=>nf.format(v))}</div>`;
+ +`<div class="g2">${lChart}${qDonut}${sDonut}${fCard}${csCard}${srcStkCard}${rSrcCard}${wdCard}</div>`;
  S.g=g0;return h}
 function grafC(){if(!DB2.closing.length)return emp('closing');const t='closing',F=F2[t],g0=S.g;S.g='day';
- const a=fl2(t),n=a.length,om=sm(a,'tt'),ds=sm(a,'ds'),mc=a.filter(r=>r.s==='Meta Ads'),[L,V]=ser2(a,F.from,F.to,x=>x.length),[,V2]=ser2(a,F.from,F.to,x=>sm(x,'tt')),cnt=l=>l.length,omz=l=>sm(l,'tt');
+ const a=fl2(t),n=a.length,om=sm(a,'tt'),ds=sm(a,'ds'),hg=sm(a,'hg'),mc=a.filter(r=>r.s==='Meta Ads'),[L,V]=ser2(a,F.from,F.to,x=>x.length),[,V2]=ser2(a,F.from,F.to,x=>sm(x,'tt')),cnt=l=>l.length,omz=l=>sm(l,'tt');
+ const days=Math.max(L.length,1),actDays=V.filter(v=>v>0).length,mxC=V.length?Math.max(...V):0,mxCI=mxC>0?V.indexOf(mxC):-1,mxO=V2.length?Math.max(...V2):0,mxOI=mxO>0?V2.indexOf(mxO):-1;
+ const cChart=L.length?chart('Closing per Hari',L,V,'bar',fN,0,{
+  sub:days+' hari',
+  stats:[['Total Closing',nf.format(n)],['Rata-rata / Hari',(n/days).toLocaleString('id-ID',{maximumFractionDigits:2})],['Puncak Harian',mxC?nf.format(mxC)+' ('+dl(L[mxCI])+')':'–'],['Hari Ada Closing',actDays+'/'+days+' hari']],
+  foot:n?`<span>Transaksi terjadi pada <b>${actDays}</b> dari ${days} hari (${pc(actDays/days,1)})</span><span>Puncak: <b>${dl(L[mxCI])}</b></span>`:''
+ }):'';
+ const oChart=L.length?chart('Omzet per Hari',L,V2,'bar',fR,0,{
+  sub:days+' hari',
+  stats:[['Total Omzet',cp(om)],['Rata-rata / Hari',cp(om/days)],['Puncak Omzet',mxO?cp(mxO)+' ('+dl(L[mxOI])+')':'–'],['Rasio Diskon',hg?pc(ds/hg,1):'0%']],
+  foot:n?`<span>Rata-rata nilai per closing <b>${rp(om/n)}</b> · total diskon <b>${rp(ds)}</b></span>`:''
+ }):'';
+ const sOmz=ent(gp2(a,'s'),omz),topSO=sOmz[0],sCnt=gp2(a,'s');
+ const sDonut=donut('Omzet per Sumber Leads',sOmz,0,cp,undefined,sOmz.length+' sumber',om&&topSO?`<span>Kontributor utama: <b>${esc(topSO[0])}</b> (${pc(topSO[1]/om,1)})</span><span>${nf.format((sCnt[topSO[0]]||[]).length)} closing</span>`:'');
+ const pkEnt=ent(gp2(a,'pk'),cnt),topPk=pkEnt[0],pkGroups=gp2(a,'pk');
+ const pkDonut=donut('Closing per Paket',pkEnt,0,nf.format,undefined,pkEnt.length+' paket',n&&topPk?`<span>Paket terlaris: <b>${esc(topPk[0])}</b> (${pc(topPk[1]/n,1)})</span><span>Omzet ${cp(sm(pkGroups[topPk[0]]||[],'tt'))}</span>`:'');
+ const rmEnt=ent(gp2(a,'rm'),cnt),topRm=rmEnt[0],rmGroups=gp2(a,'rm');
+ const rmDonut=donut('Closing per Room',rmEnt,0,nf.format,undefined,rmEnt.length+' tipe room',n&&topRm?`<span>Pilihan terbanyak: <b>${esc(topRm[0])}</b> (${pc(topRm[1]/n,1)})</span><span>Rata-rata ${rp(sm(rmGroups[topRm[0]]||[],'tt')/(topRm[1]||1))}</span>`:'');
+ const picGroups=gp2(a,'p'),picOmz=ent(picGroups,omz),topPic=picOmz[0];
+ const picCard=hb('Omzet per PIC/CS',picOmz,rp,0,undefined,picOmz.length+' PIC/CS',{
+  tot:om,
+  hints:picOmz.map(([k,v])=>{const c2=(picGroups[k]||[]).length;return`${rp(v)} (${om?pc(v/om,1):'0%'}) · ${nf.format(c2)} closing · rata-rata ${c2?rp(v/c2):'–'}`}),
+  stats:[['Total Omzet',cp(om)],['Top PIC/CS',om&&topPic?esc(topPic[0])+' ('+pc(topPic[1]/om,1)+')':'–'],['Rata-rata / Closing',n?cp(om/n):'–']],
+  foot:om&&topPic?`<span><b>${esc(topPic[0])}</b> membukukan <b>${nf.format((picGroups[topPic[0]]||[]).length)} closing</b> dengan rata-rata ${rp(topPic[1]/((picGroups[topPic[0]]||[]).length||1))}/closing.</span>`:''
+ });
+ const thGroups=gp2(a,'th'),thEnt=ent(thGroups,cnt),topTh=thEnt[0];
+ const thCard=hb('Closing per Tahun Hijriyah',thEnt,v=>nf.format(v),0,undefined,thEnt.length+' periode',{
+  tot:n,
+  hints:thEnt.map(([k,v])=>`${nf.format(v)} closing (${n?pc(v/n,1):'0%'}) · omzet ${rp(sm(thGroups[k]||[],'tt'))}`),
+  stats:[['Total Jama\'ah',nf.format(n)],['Periode Dominan',n&&topTh?esc(topTh[0])+' ('+pc(topTh[1]/n,1)+')':'–'],['Omzet Dominan',n&&topTh?cp(sm(thGroups[topTh[0]]||[],'tt')):'–']],
+  foot:n&&topTh?`<span>Keberangkatan <b>${esc(topTh[0])}</b> mendominasi dengan <b>${nf.format(topTh[1])}</b> closing (${rp(sm(thGroups[topTh[0]]||[],'tt'))}).</span>`:''
+ });
+ const wdCnt=wd(a,()=>1),wdOmz=wd(a,r=>+r.tt||0),topWd=[...wdCnt].sort((x,y)=>y[1]-x[1])[0],topWdO=[...wdOmz].sort((x,y)=>y[1]-x[1])[0];
+ const wdCard=hb('Hari Tersibuk (closing)',wdCnt,v=>nf.format(v),0,undefined,'Distribusi hari closing',{
+  tot:n,
+  hints:wdCnt.map(([d2,v],i)=>`${nf.format(v)} closing (${n?pc(v/n,1):'0%'}) · omzet ${rp(wdOmz[i][1])}`),
+  stats:[['Hari Tersibuk',n&&topWd[1]?topWd[0]+' ('+nf.format(topWd[1])+')':'–'],['Omzet Hari Tertinggi',om&&topWdO[1]?topWdO[0]+' ('+cp(topWdO[1])+')':'–'],['Rata-rata / Hari',n?(n/7).toLocaleString('id-ID',{maximumFractionDigits:1}):'–']],
+  foot:n&&topWd[1]?`<span><b>${topWd[0]}</b> menjadi hari closing terbanyak (<b>${pc(topWd[1]/n,1)}</b>), dengan omzet terbesar pada <b>${topWdO[0]}</b>.</span>`:''
+ });
  const h=head2('Grafik Closing Log','Closing Log / <b>Grafik</b>',1)+fbar2(t)+hero('Ringkasan Closing',dly(F.from)+' – '+dly(F.to),[['Total Closing',nf.format(n)],['Total Omzet',rp(om)],['Rata-rata / Closing',n?rp(om/n):'–'],['Total Diskon',rp(ds)],['Closing dari Meta Ads',nf.format(mc.length)]])
  +(F.cm?`<div class="g2">${cum(t,x=>x.length,'Closing Kumulatif: Bulan Berjalan vs Sebelumnya',fN)}${cum(t,x=>sm(x,'tt'),'Omzet Kumulatif: Bulan Berjalan vs Sebelumnya',fR)}</div>${cmpP(t)}`:'')
- +`<div class="g2">${L.length?chart('Closing per Hari',L,V,'bar',fN)+chart('Omzet per Hari',L,V2,'bar',fR):''}${donut('Omzet per Sumber Leads',ent(gp2(a,'s'),omz),0,cp)}${donut('Closing per Paket',ent(gp2(a,'pk'),cnt))}${donut('Closing per Room',ent(gp2(a,'rm'),cnt))}${hb('Omzet per PIC/CS',ent(gp2(a,'p'),omz),rp)}${hb('Closing per Tahun Hijriyah',ent(gp2(a,'th'),cnt),v=>nf.format(v))}${hb('Hari Tersibuk (closing)',wd(a,()=>1),v=>nf.format(v))}</div>`;
+ +`<div class="g2">${cChart}${oChart}${sDonut}${pkDonut}${rmDonut}${picCard}${thCard}${wdCard}</div>`;
  S.g=g0;return h}
 const snap=()=>{const d=document.createElement('div');d.innerHTML=$('#main').innerHTML;[...d.children].slice(0,2).forEach(x=>x.remove());d.querySelectorAll('.lgb').forEach(x=>{const e=document.createElement('span');e.className='lgb';e.innerHTML=x.innerHTML;x.replaceWith(e)});d.querySelectorAll('.fb,.tb,button,a.mu').forEach(x=>x.remove());return d};
 const dup2=(f,d)=>[...f.map(o=>({o,k:'Ganda di dalam file'})),...d.map(o=>({o,k:'Sudah ada di data'}))];
