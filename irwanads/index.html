@@ -173,9 +173,47 @@ tr[data-a=sel]{cursor:pointer}tr[data-a=sel]:hover td{background:var(--row)}
 @media(max-width:900px){.hc4{--hc:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.gr>*{grid-column:span 12!important}.dvr{grid-template-columns:minmax(84px,34%) 1fr 62px}}
 @media(max-width:480px){.hc4{--hc:1fr}}
+/* Sidebar expand/collapse */
+:root{--i-panel:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%273%27%20width%3D%2718%27%20height%3D%2718%27%20rx%3D%273%27/%3E%3Cpath%20d%3D%27M9%203v18%27/%3E%3C/svg%3E");--i-meta:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%279%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%275%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%271%27/%3E%3C/svg%3E");--i-leads:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%279%27%20cy%3D%278%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M2%2021c0-4%203-6%207-6s7%202%207%206%27/%3E%3Cpath%20d%3D%27M16%204a4%204%200%200%201%200%208%27/%3E%3Cpath%20d%3D%27M18%2015c3%20.6%204%203%204%206%27/%3E%3C/svg%3E");--i-deal:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%279%27/%3E%3Cpath%20d%3D%27M8%2012l3%203%205-6%27/%3E%3C/svg%3E");--i-moon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M21%2013A9%209%200%201%201%2011%203a7%207%200%200%200%2010%2010z%27/%3E%3C/svg%3E");--i-sun:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M12%202v2M12%2020v2M2%2012h2M20%2012h2M5%205l1.5%201.5M17.5%2017.5L19%2019M5%2019l1.5-1.5M17.5%206.5L19%205%27/%3E%3C/svg%3E");}
+aside,aside .pf,aside .gps,aside .lbl,aside .pm,aside .kl,aside #ds,aside #logoutBtn{transition:width .28s cubic-bezier(.4,0,.2,1),padding .28s cubic-bezier(.4,0,.2,1),margin .28s cubic-bezier(.4,0,.2,1),opacity .2s,visibility .2s,background .2s}
+aside{overflow-x:hidden;overflow-y:auto;white-space:nowrap}
+aside>*{flex-shrink:0}
+.sdt{all:unset;box-sizing:border-box;width:38px;height:34px;padding-left:10px;display:flex;align-items:center;border-radius:9px;color:var(--mu);cursor:pointer}
+.sdt .ico{--i:var(--i-panel)}.sdt:hover{background:var(--row);color:var(--ink)}
+.sdt:focus-visible{outline:2px solid var(--b);outline-offset:-2px}
+.gps{justify-content:flex-start;min-height:36px}
+.gps[data-g=meta] .ico{--i:var(--i-meta)}.gps[data-g=leads] .ico{--i:var(--i-leads)}.gps[data-g=closing] .ico{--i:var(--i-deal)}
+.gps .lbl{flex:1;min-width:0;overflow:hidden;margin-left:10px}
+.sw{justify-content:flex-start;min-height:36px;padding:10px 10px 0}
+.sw .ico{--i:var(--i-moon)}[data-theme=dark] .sw .ico{--i:var(--i-sun)}
+.sw .lbl{flex:1}
+#ds{margin-top:auto}
+html[data-side=min] aside{width:69px}
+html[data-side=min] aside .lbl,html[data-side=min] aside .pm,html[data-side=min] aside .pfi{flex:0 0 0;width:0;min-width:0;margin:0;overflow:hidden;opacity:0}
+html[data-side=min] aside .kl,html[data-side=min] aside #ds{opacity:0;visibility:hidden}
+html[data-side=min] .pf{padding:2px;background:transparent}
+html[data-side=min] .pft{gap:0}
+html[data-side=min] .pf #logoutBtn{font-size:0;gap:0;padding:0}
+html[data-side=min] .gps{padding-left:13px;padding-right:0}
+html[data-side=min] .gp:has(.nv.on) .gps{background:var(--t);color:var(--bd)}
+html[data-side=min] .gp .gpb{grid-template-rows:0fr}
+html[data-side=min] .gp .gpi{visibility:hidden;opacity:0;transition:none}
+html[data-side=min] .sw{gap:0;padding-left:13px;padding-right:0}
+html[data-side=min] .sw i{width:0;opacity:0}
+html[data-side=min] .sw i:after{display:none}
+html[data-side=min] .sw:has(input:focus-visible){outline:2px solid var(--b);outline-offset:-2px;border-radius:9px}
+@media(max-width:900px){
+.app{flex-direction:row}
+aside{position:fixed;top:0;bottom:0;left:0;width:252px;height:auto;z-index:30;box-shadow:0 0 32px #0005}
+html[data-side=min] aside{box-shadow:none}
+main{margin:0 0 0 69px;width:auto}
+}
+@media(prefers-reduced-motion:reduce){aside,aside *{transition:none!important}}
+@media print{main{margin:0}}
 </style>
 <script>
 try{document.documentElement.dataset.theme=localStorage.getItem('ia.theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}
+try{document.documentElement.dataset.side=innerWidth<=900||localStorage.getItem('ia.side')==='min'?'min':'full'}catch(e){}
 function phA(i){i.outerHTML='<span class="pha"></span>'}
 </script>
 </head>
@@ -186,15 +224,16 @@ function phA(i){i.outerHTML='<span class="pha"></span>'}
 
 <div class="app">
 <aside>
-<div class="pf"><div class="pft"><span class="avt" id="avatar"></span><div class="pfi"><div id="authuser" class="authuser"></div><div id="rolechip" class="rolechip"></div></div></div><button class="bt g sm" id="logoutBtn">Keluar</button></div>
+<button class="sdt" id="sdt" type="button"><span class="ico" aria-hidden="true"></span></button>
+<div class="pf"><div class="pft"><span class="avt" id="avatar"></span><div class="pfi"><div id="authuser" class="authuser"></div><div id="rolechip" class="rolechip"></div></div></div><button class="bt g sm" id="logoutBtn" title="Keluar" aria-label="Keluar">Keluar</button></div>
 <nav>
 <div class="kl" style="padding:0 10px 6px">Menu</div>
-<div class="gp open"><button class="gps" type="button" aria-expanded="true">Meta Ads<span class="pm" aria-hidden="true"></span></button><div class="gpb"><div class="gpi"><a class="nv" data-v="dashboard" href="#dashboard">Dashboard</a><a class="nv" data-v="upload" href="#upload">Upload Data</a><a class="nv" data-v="kreatif" href="#kreatif">Kreatif</a><a class="nv" data-v="campaign" href="#campaign">Campaign</a><a class="nv" data-v="grafik" href="#grafik">Grafik</a></div></div></div>
-<div class="gp"><button class="gps" type="button" aria-expanded="false">Leads Report<span class="pm" aria-hidden="true"></span></button><div class="gpb"><div class="gpi"><a class="nv" data-v="leads" href="#leads">Dashboard</a><a class="nv" data-v="leads-upload" href="#leads-upload">Upload Data</a><a class="nv" data-v="leads-chart" href="#leads-chart">Grafik</a></div></div></div>
-<div class="gp"><button class="gps" type="button" aria-expanded="false">Closing Log<span class="pm" aria-hidden="true"></span></button><div class="gpb"><div class="gpi"><a class="nv" data-v="closing" href="#closing">Dashboard</a><a class="nv" data-v="closing-upload" href="#closing-upload">Upload Data</a><a class="nv" data-v="closing-chart" href="#closing-chart">Grafik</a></div></div></div>
+<div class="gp open"><button class="gps" type="button" aria-expanded="true" data-g="meta" title="Meta Ads" aria-label="Meta Ads"><span class="ico" aria-hidden="true"></span><span class="lbl">Meta Ads</span><span class="pm" aria-hidden="true"></span></button><div class="gpb"><div class="gpi"><a class="nv" data-v="dashboard" href="#dashboard">Dashboard</a><a class="nv" data-v="upload" href="#upload">Upload Data</a><a class="nv" data-v="kreatif" href="#kreatif">Kreatif</a><a class="nv" data-v="campaign" href="#campaign">Campaign</a><a class="nv" data-v="grafik" href="#grafik">Grafik</a></div></div></div>
+<div class="gp"><button class="gps" type="button" aria-expanded="false" data-g="leads" title="Leads Report" aria-label="Leads Report"><span class="ico" aria-hidden="true"></span><span class="lbl">Leads Report</span><span class="pm" aria-hidden="true"></span></button><div class="gpb"><div class="gpi"><a class="nv" data-v="leads" href="#leads">Dashboard</a><a class="nv" data-v="leads-upload" href="#leads-upload">Upload Data</a><a class="nv" data-v="leads-chart" href="#leads-chart">Grafik</a></div></div></div>
+<div class="gp"><button class="gps" type="button" aria-expanded="false" data-g="closing" title="Closing Log" aria-label="Closing Log"><span class="ico" aria-hidden="true"></span><span class="lbl">Closing Log</span><span class="pm" aria-hidden="true"></span></button><div class="gpb"><div class="gpi"><a class="nv" data-v="closing" href="#closing">Dashboard</a><a class="nv" data-v="closing-upload" href="#closing-upload">Upload Data</a><a class="nv" data-v="closing-chart" href="#closing-chart">Grafik</a></div></div></div>
 </nav>
-<label class="sw" style="margin-top:auto"><span>Mode gelap</span><input type="checkbox" id="dk" role="switch"><i></i></label>
 <div id="ds" class="mu" style="font-size:11px;line-height:1.6"></div>
+<label class="sw" title="Mode gelap"><span class="ico" aria-hidden="true"></span><span class="lbl">Mode gelap</span><input type="checkbox" id="dk" role="switch" aria-label="Mode gelap"><i></i></label>
 </aside>
 <main id="main"></main>
 </div>
@@ -860,6 +899,16 @@ function pdf(){let T,per,ins,b;
  const w=document.createElement('iframe');w.style.cssText='position:fixed;width:0;height:0;border:0;right:0;bottom:0';document.body.appendChild(w);const dc=w.contentDocument;dc.open();dc.write(doc);dc.close();
  setTimeout(()=>{w.contentWindow.focus();w.contentWindow.print();setTimeout(()=>w.remove(),3000)},900)}
 const route=()=>{const v=location.hash.slice(1);S.v=['dashboard','upload','kreatif','campaign','grafik','leads','leads-upload','leads-chart','closing','closing-upload','closing-chart'].includes(v)?v:'dashboard';render()};
+/* Sidebar expand/collapse */
+function side(min,save){document.documentElement.dataset.side=min?'min':'full';const b=$('#sdt'),t=min?'Buka sidebar':'Tutup sidebar';b.title=t;b.setAttribute('aria-label',t);b.setAttribute('aria-expanded',!min);if(save&&innerWidth>900)lsSet('ia.side',min?'min':'full')}
+const isMin=()=>document.documentElement.dataset.side==='min';
+document.addEventListener('click',e=>{
+ if(e.target.closest('#sdt'))return side(!isMin(),1);
+ const g=e.target.closest('.gps');
+ if(g&&isMin()){e.stopImmediatePropagation();side(false,1);grp(g.parentElement);return}
+ if(innerWidth<=900&&!isMin()&&(e.target.closest('aside .nv')||!e.target.closest('aside')))side(true)
+},true);
+side(isMin());
 addEventListener('hashchange',route);$('#dk').checked=document.documentElement.dataset.theme==='dark';
 startApp().catch(e=>{setAuthMessage('Gagal memulai dashboard: '+e.message);document.getElementById('authveil').style.display='flex'});
 </script>
