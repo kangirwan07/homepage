@@ -81,7 +81,7 @@ h1,h2,h3,.gps,.hd>b,.card>b:first-child,.ht,.authbox h1{font-family:'Inter Tight
 .nv[data-v=dashboard],.nv[data-v=leads],.nv[data-v=closing]{--i:var(--i-dash)}
 .nv[data-v=upload],.nv[data-v=leads-upload],.nv[data-v=closing-upload]{--i:var(--i-up)}
 .nv[data-v=kreatif]{--i:var(--i-img)}.nv[data-v=campaign]{--i:var(--i-mega)}
-.nv[data-v=comparison],.nv[data-v=leads-chart],.nv[data-v=closing-chart],.nv[data-v=grafik]{--i:var(--i-chart)}
+.nv[data-v=comparison],.nv[data-v=comparison-info],.nv[data-v=leads-chart],.nv[data-v=closing-chart],.nv[data-v=grafik]{--i:var(--i-chart)}
 .pf{flex-wrap:wrap;gap:10px}.pf .pfi{flex:1;min-width:0}
 .authuser{font-size:12px;font-weight:500;color:var(--ink);overflow-wrap:anywhere;margin:0}
 .rolechip{text-transform:capitalize;margin-top:6px}body[data-role=viewer] .rolechip{background:var(--ndb);color:var(--mu)}
@@ -224,6 +224,15 @@ main{margin:0 0 0 69px;width:auto}
 .cc-d{padding:0}.cc-d>summary{cursor:pointer;padding:14px 16px;font-weight:700}.cc-d>summary span{font-weight:400}
 .cc-d .tw{max-height:420px;overflow:auto}.cc-d td{vertical-align:top}.cc-d small{display:block;opacity:.65}
 @media(max-width:700px){.cc-src{grid-template-columns:1fr auto}.cc-src>div:nth-child(2){grid-column:1/-1;grid-row:2}}
+
+/* Closing Comparison: Infografis */
+.ci-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.ci-dn{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:center}.ci-dn svg{width:190px;height:190px}.ci-dn{padding-top:14px}
+.ci-dn text{fill:currentColor;text-anchor:middle}.ci-k{border-left:4px solid var(--c);padding-left:10px;margin:8px 0;font-size:12px}.ci-k b{display:block;font-size:22px}
+.ci-mo{display:flex;gap:14px;overflow-x:auto;padding-top:8px}.ci-m{flex:1 0 64px;text-align:center;cursor:pointer;border-radius:10px;padding:6px;font-size:11px}
+.ci-m.on,.ci-s.on{background:rgba(8,102,255,.12)}.ci-c{height:150px;display:flex;gap:6px;align-items:flex-end;justify-content:center}.ci-c i{width:18px;border-radius:5px 5px 0 0;background:var(--c)}
+.ci-s{cursor:pointer;border-radius:10px;padding:8px}.ci-s .cc-ln{grid-template-columns:82px 1fr 74px}
+.ci-in li{margin:7px 0;line-height:1.5}
 </style>
 <script>
 try{document.documentElement.dataset.theme=localStorage.getItem('ia.theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}
@@ -245,7 +254,7 @@ function phA(i){i.outerHTML='<span class="pha"></span>'}
 <div class="gp open"><button class="gps" type="button" aria-expanded="true" data-g="meta" title="Meta Ads" aria-label="Meta Ads"><span class="ico" aria-hidden="true"></span><span class="lbl">Meta Ads</span><span class="pm" aria-hidden="true"></span></button><div class="gpb"><div class="gpi"><a class="nv" data-v="dashboard" href="#dashboard">Dashboard</a><a class="nv" data-v="upload" href="#upload">Upload Data</a><a class="nv" data-v="kreatif" href="#kreatif">Kreatif</a><a class="nv" data-v="campaign" href="#campaign">Campaign</a><a class="nv" data-v="grafik" href="#grafik">Grafik</a></div></div></div>
 <div class="gp"><button class="gps" type="button" aria-expanded="false" data-g="leads" title="Leads Report" aria-label="Leads Report"><span class="ico" aria-hidden="true"></span><span class="lbl">Leads Report</span><span class="pm" aria-hidden="true"></span></button><div class="gpb"><div class="gpi"><a class="nv" data-v="leads" href="#leads">Dashboard</a><a class="nv" data-v="leads-upload" href="#leads-upload">Upload Data</a><a class="nv" data-v="leads-chart" href="#leads-chart">Grafik</a></div></div></div>
 <div class="gp"><button class="gps" type="button" aria-expanded="false" data-g="closing" title="Closing Log" aria-label="Closing Log"><span class="ico" aria-hidden="true"></span><span class="lbl">Closing Log</span><span class="pm" aria-hidden="true"></span></button><div class="gpb"><div class="gpi"><a class="nv" data-v="closing" href="#closing">Dashboard</a><a class="nv" data-v="closing-upload" href="#closing-upload">Upload Data</a><a class="nv" data-v="closing-chart" href="#closing-chart">Grafik</a></div></div></div>
-<div class="gp"><button class="gps" type="button" aria-expanded="false" data-g="compare" title="Closing Comparison" aria-label="Closing Comparison"><span class="ico" aria-hidden="true"></span><span class="lbl">Closing Comparison</span><span class="pm" aria-hidden="true"></span></button><div class="gpb"><div class="gpi"><a class="nv" data-v="comparison" href="#comparison">Perbandingan</a></div></div></div>
+<div class="gp"><button class="gps" type="button" aria-expanded="false" data-g="compare" title="Closing Comparison" aria-label="Closing Comparison"><span class="ico" aria-hidden="true"></span><span class="lbl">Closing Comparison</span><span class="pm" aria-hidden="true"></span></button><div class="gpb"><div class="gpi"><a class="nv" data-v="comparison" href="#comparison">Perbandingan</a><a class="nv" data-v="comparison-info" href="#comparison-info">Infografis</a></div></div></div>
 </nav>
 <div id="ds" class="mu" style="font-size:11px;line-height:1.6"></div>
 <label class="sw" title="Mode gelap"><span class="ico" aria-hidden="true"></span><span class="lbl">Mode gelap</span><input type="checkbox" id="dk" role="switch" aria-label="Mode gelap"><i></i></label>
@@ -660,6 +669,38 @@ function comparePage(){const months=[...new Set(DB2.closing.map(c=>String(c.d||'
  +list('Semua closing yang cocok',R.found,['Jama\'ah','Nama Lead','Tanggal Lead','Closing'],x=>[who(x.c.n,x.c.w),esc(x.f.n||'–'),dly(x.f.d),deal(x.c)])}
 document.addEventListener('change',e=>{if(e.target.id==='rkm'){RKM=e.target.value;render()}});
 
+/* ---------- Infografis Closing Comparison (memakai rekon() yang sama) ---------- */
+let RKS='';
+function infoPage(){const months=[...new Set(DB2.closing.map(c=>String(c.d||'').slice(0,7)).filter(Boolean))].sort().reverse();if(RKM!=='All'&&!months.includes(RKM))RKM='All';
+ const R=rekon(RKM),N=R.rows.length,F=R.found.length,M=R.miss.length,D=R.diff.length,pct=(v,t=N)=>t?pc(v/t,1):'–',f=v=>nf.format(v);
+ const top=head2('Infografis Closing','Closing Comparison / <b>Infografis</b>',1)+`<div class="card fb"><div class="fr"><label>BULAN CLOSING<select id="rkm"><option value="All">Semua bulan</option>${months.map(m=>`<option value="${m}" ${m===RKM?'selected':''}>${mlb(m)}</option>`).join('')}</select></label></div><div class="mu" style="font-size:12px">"Leads Report" = closing di Closing Log yang nomornya ditemukan di Leads Report.</div></div>`;
+ if(!N)return top+'<div class="card"><p class="mu">Belum ada data di Closing Log.</p></div>';
+ const parts=[['Cocok, sumber sama',F-D,'#12B76A'],['Cocok, sumber berbeda',D,'#F5A524'],['Tidak ada di Leads',M,'#E5484D']];let off=0;
+ const pt=q=>{const t=(q/100*2-.5)*Math.PI;return(100+80*Math.cos(t)).toFixed(3)+' '+(100+80*Math.sin(t)).toFixed(3)};
+ const ring=parts.filter(x=>x[1]).map(([l,v,c])=>{const q=Math.min(v/N*100,99.99),h=`<path d="M${pt(off)}A80 80 0 ${q>50?1:0} 1 ${pt(off+q)}" fill="none" stroke="${c}" stroke-width="22" ${TIP(l,f(v)+' ('+pct(v)+')')}></path>`;off+=q;return h}).join('');
+ const key=(l,v,c,n)=>`<div class="ci-k" style="--c:${c}"><b>${f(v)}</b>${l}${n?' · '+n:''}</div>`;
+ const match=`<div class="card"><b>Persentase kecocokan</b><div class="ci-dn"><svg viewBox="0 0 200 200" role="img" aria-label="Kecocokan ${pct(F)}">${ring}<text x="100" y="102" font-size="30" font-weight="700">${pct(F)}</text><text x="100" y="124" font-size="12">ditemukan</text></svg><div>${parts.map(([l,v,c])=>key(l,v,c,pct(v))).join('')}</div></div></div>`;
+ const col=(v,m,c,l)=>`<i style="--c:${c};height:${v/m*100}%" ${TIP(l,f(v))}></i>`;
+ const total=`<div class="card"><b>Jumlah closing &amp; selisih</b><div class="ci-dn"><div class="ci-c" style="height:190px;gap:28px">${col(N,N,'#0866FF','Closing Log').replace('<i ','<i data-w ')}${col(F,N,'#7A5AF8','Leads Report')}</div><div>${key('Closing Log',N,'#0866FF')}${key('Leads Report',F,'#7A5AF8')}${key('Selisih (belum ada di Leads)',M,'#E5484D')}</div></div></div>`;
+ const all=rekon('All').rows,ms=[...months].reverse().slice(-12).map(m=>{const a=all.filter(x=>String(x.c.d||'').slice(0,7)===m);return{m,n:a.length,ok:a.filter(x=>x.l).length}}),mm=Math.max(1,...ms.map(x=>x.n));
+ const trend=ms.length?`<div class="card"><b>Tren per bulan</b> <span class="mu">biru: Closing Log · ungu: Leads Report · klik bulan untuk memfilter</span><div class="ci-mo">${ms.map(x=>`<div class="ci-m${x.m===RKM?' on':''}" role="button" tabindex="0" data-rkm="${x.m}"><div class="ci-c">${col(x.n,mm,'#0866FF','Closing Log')}${col(x.ok,mm,'#7A5AF8','Leads Report')}</div>${mlb(x.m)}<div><b>${pct(x.ok,x.n)}</b></div></div>`).join('')}</div></div>`:'';
+ if(!R.src.some(a=>a.n===RKS))RKS='';
+ const mx=Math.max(1,...R.src.flatMap(a=>[a.cl,a.lr])),ln=(l,v,t,c)=>`<div class="cc-ln" style="--c:${c}"><span>${l}</span><div><i style="width:${v/mx*100}%"></i></div><b>${f(v)} <small class="mu">${pct(v,t)}</small></b></div>`;
+ const pick=R.rows.filter(x=>(x.cs===RKS||x.ls===RKS)&&(!x.l||x.cs!==x.ls));
+ const detail=RKS?`<div class="mu" style="margin:10px 0 4px"><b>${esc(RKS)}</b>: ${f(pick.length)} data tidak sesuai${pick.length>50?' (tampil 50)':''}</div><div class="tw" style="max-height:320px;overflow:auto"><table class="lt"><tr><th>Jama'ah</th><th>No. WhatsApp</th><th>Sumber Closing Log</th><th>Sumber Leads</th></tr>${pick.slice(0,50).map(x=>`<tr><td>${esc(x.c.n||'–')}</td><td>${esc(x.c.w||'–')}</td><td>${esc(x.cs)}</td><td>${x.l?esc(x.ls):'Tidak ada di Leads'}</td></tr>`).join('')||'<tr><td colspan="4">Semua sesuai.</td></tr>'}</table></div>`:'';
+ const source=`<div class="card"><b>Distribusi per sumber leads</b> <span class="mu">klik sumber untuk melihat data yang tidak sesuai</span>${R.src.map(a=>`<div class="ci-s${a.n===RKS?' on':''}" role="button" tabindex="0" data-rks="${esc(a.n)}"><b>${esc(a.n)}</b> <span class="mu">selisih ${signed(a.lr-a.cl)}</span>${ln('Closing Log',a.cl,N,'#0866FF')}${ln('Leads Report',a.lr,F,'#7A5AF8')}</div>`).join('')}${detail}</div>`;
+ const gap=[...R.src].sort((a,b)=>Math.abs(b.lr-b.cl)-Math.abs(a.lr-a.cl))[0],no=[...R.src].sort((a,b)=>b.no-a.no)[0],bad=R.miss.filter(x=>!x.k).length,blank=R.rows.filter(x=>!String(x.c.s||'').trim()).length,low=ms.filter(x=>x.n>x.ok).sort((a,b)=>(b.n-b.ok)-(a.n-a.ok))[0];
+ const tips=[`<b>${f(F)} dari ${f(N)}</b> closing (${pct(F)}) ditemukan di Leads Report.`,
+  M?`<b>${f(M)}</b> closing belum ada di Leads Report${no.no?`, terbanyak dari sumber <b>${esc(no.n)}</b> (${f(no.no)})`:''}.`:'Semua closing ditemukan di Leads Report.',
+  D?`<b>${f(D)}</b> closing tercatat dengan sumber berbeda di kedua laporan.`:'Tidak ada perbedaan sumber pada data yang cocok.',
+  gap.lr!==gap.cl?`Selisih sumber terbesar: <b>${esc(gap.n)}</b> (${signed(gap.lr-gap.cl)}).`:'',
+  blank?`<b>${f(blank)}</b> baris Closing Log belum mengisi sumber leads.`:'',
+  bad?`<b>${f(bad)}</b> baris Closing Log nomornya kosong atau tidak valid.`:'',
+  RKM==='All'&&low?`Bulan dengan closing tak ditemukan terbanyak: <b>${mlb(low.m)}</b> (${f(low.n-low.ok)}).`:''].filter(Boolean);
+ return top+`<div class="card ci-in"><b>Ringkasan &amp; insight</b><ul>${tips.map(t=>`<li>${t}</li>`).join('')}</ul><a class="mu" href="#comparison">Lihat daftar detail →</a></div><div class="ci-g">${match}${total}</div>${trend}${source}`}
+const ciPick=e=>{const b=e.target.closest('[data-rkm],[data-rks]');if(!b)return;if(b.dataset.rkm)RKM=RKM===b.dataset.rkm?'All':b.dataset.rkm;else RKS=RKS===b.dataset.rks?'':b.dataset.rks;render()};
+document.addEventListener('click',ciPick);document.addEventListener('keydown',e=>{if(e.key==='Enter')ciPick(e)});
+
 /* ---------- dashboard Leads ---------- */
 function bodyL(full){const t='leads',F=F2[t],g0=S.g;S.g='day';
  const a=fl2(t),n=a.length,c=q=>a.filter(r=>r.q===q).length,hot=c('Hot Prospect'),qu=c('Qualified'),wm=c('Warm'),un=c('Unqualified'),sp=c('Spam / Salah Masuk'),days=Math.max(diff(F.from,F.to)+1,1),
@@ -950,12 +991,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('.gps');if(!b)ret
 function render(){document.querySelectorAll('.nv').forEach(a=>a.classList.toggle('on',a.dataset.v===S.v));{const a0=document.querySelector('.gp .nv.on');if(a0)grp(a0.closest('.gp'))}
  if(MV.includes(S.v))return renderMeta();
  const t=ct();$('#ds').innerHTML=`Leads: ${nf.format(DB2.leads.length)} baris<br>Closing: ${nf.format(DB2.closing.length)} baris`;
- $('#main').innerHTML=(APP_ROLE==='viewer'&&S.v.endsWith('upload')?'<div class="viewer-note">Mode Viewer: fitur upload dan perubahan data tidak tersedia.</div>':'')+(S.v==='comparison'?comparePage():S.v.endsWith('upload')?up2(t):S.v.endsWith('chart')?(t==='leads'?grafL():grafC()):t==='leads'?dashL():dashC())}
+ $('#main').innerHTML=(APP_ROLE==='viewer'&&S.v.endsWith('upload')?'<div class="viewer-note">Mode Viewer: fitur upload dan perubahan data tidak tersedia.</div>':'')+(S.v==='comparison'?comparePage():S.v==='comparison-info'?infoPage():S.v.endsWith('upload')?up2(t):S.v.endsWith('chart')?(t==='leads'?grafL():grafC()):t==='leads'?dashL():dashC())}
 
 /* ---------- Export PDF (laporan infografis & detail, lewat dialog cetak > Simpan sebagai PDF) ---------- */
 function pdf(){let T,per,ins,b;
  if(S.v==='leads'||S.v==='closing'){const t=S.v,r=(t==='leads'?bodyL:bodyC)(true);b='<div class="stk">'+r.h+'</div>';ins=r.ins;T='Laporan '+SCH[t].t;per=dly(F2[t].from)+' – '+dly(F2[t].to)}
  else if(S.v==='comparison'){const R=rekon(RKM);b='<div class="stk">'+snap().innerHTML.replace(/<details class="card cc-d"( open="")?/g,'<details class="card cc-d" open')+'</div>';T='Laporan Closing Comparison';per=RKM==='All'?'Semua bulan':mlb(RKM);ins=`${nf.format(R.rows.length)} closing di Closing Log: ${nf.format(R.found.length)} cocok dengan Leads Report, ${nf.format(R.miss.length)} tidak ditemukan.`}
+ else if(S.v==='comparison-info'){b='<div class="stk">'+snap().innerHTML+'</div>';T='Infografis Closing Comparison';per=RKM==='All'?'Semua bulan':mlb(RKM);ins=''}
  else if(S.v.endsWith('chart')){const t=ct();b='<div class="stk">'+snap().innerHTML+'</div>';T='Laporan Grafik '+SCH[t].t;per=dly(F2[t].from)+' – '+dly(F2[t].to);ins=(t==='leads'?bodyL:bodyC)(false).ins}
  else if(MV.includes(S.v)&&S.v!=='upload'&&rows.length){const d=snap();
   const cur=sel(S.from,S.to);if(S.v==='dashboard'){const cs=[...d.querySelectorAll('.card')],l=cs[cs.length-1];if(l&&l.querySelector('table'))l.remove()}
@@ -969,7 +1011,7 @@ function pdf(){let T,per,ins,b;
 @page{size:A4;margin:10mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff;font-size:11px}.rp,.stk{display:flex;flex-direction:column;gap:14px}.cc-d .tw{max-height:none!important}.rh{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #0866FF;padding-bottom:12px}.rt{background:#E7F0FF;border-radius:14px;padding:16px 18px;line-height:1.6;color:#14142B}.g5{grid-template-columns:repeat(3,1fr)!important}.kv{font-size:20px}.card,tr{break-inside:avoid}th,td{padding:8px 10px}.hb{grid-template-columns:120px 1fr 80px}.ft{color:#5B6078;font-size:10px;text-align:center;margin-top:8px}</style></head><body><div class="rp"><div class="rh"><div><div class="ht" style="font-size:18px;font-weight:700">${T}</div><div class="mu">${per} · dibuat ${tgl}</div></div></div><div class="rt"><b>Ringkasan</b><br>${ins}</div>${b}<div class="ft">Dibuat dengan IrwanAds · data dari file yang diupload</div></div></body></html>`;
  const w=document.createElement('iframe');w.style.cssText='position:fixed;width:0;height:0;border:0;right:0;bottom:0';document.body.appendChild(w);const dc=w.contentDocument;dc.open();dc.write(doc);dc.close();
  setTimeout(()=>{w.contentWindow.focus();w.contentWindow.print();setTimeout(()=>w.remove(),3000)},900)}
-const route=()=>{const v=location.hash.slice(1);S.v=['dashboard','upload','kreatif','campaign','grafik','leads','leads-upload','leads-chart','comparison','closing','closing-upload','closing-chart'].includes(v)?v:'dashboard';render()};
+const route=()=>{const v=location.hash.slice(1);S.v=['dashboard','upload','kreatif','campaign','grafik','leads','leads-upload','leads-chart','comparison','comparison-info','closing','closing-upload','closing-chart'].includes(v)?v:'dashboard';render()};
 /* Sidebar expand/collapse */
 function side(min,save){document.documentElement.dataset.side=min?'min':'full';const b=$('#sdt'),t=min?'Buka sidebar':'Tutup sidebar';b.title=t;b.setAttribute('aria-label',t);b.setAttribute('aria-expanded',!min);if(save&&innerWidth>900)lsSet('ia.side',min?'min':'full')}
 const isMin=()=>document.documentElement.dataset.side==='min';
